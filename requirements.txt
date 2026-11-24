@@ -1,0 +1,11 @@
+Flask
+pandas
+numpy
+requests
+python-dotenv
+scipy
+matplotlib
+plotly
+openpyxl
+pytest
+gunicorn
