@@ -35,3 +35,4 @@ Thumbs.db
 # Large or private datasets
 data/private/
 data/downloads/
+data/raw/flood/flood_impact_2023.pdf
