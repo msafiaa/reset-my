@@ -1,0 +1,261 @@
+year,expenditure_category,income_group,expenditure_amount_rm,category_code,geography
+2022,Food and Beverages,D1,523,01,Malaysia
+2022,Alcoholic Beverages and Tobacco,D1,38,02,Malaysia
+2022,Clothing and Footwear,D1,53,03,Malaysia
+2022,"Housing, Water, Electricity, Gas and Other Fuels",D1,543,04,Malaysia
+2022,"Furnishings, Household Equipment and Routine Household Maintenance",D1,73,05,Malaysia
+2022,Health,D1,58,06,Malaysia
+2022,Transport,D1,186,07,Malaysia
+2022,Information and Communication,D1,101,08,Malaysia
+2022,"Recreation, Sport and Culture",D1,30,09,Malaysia
+2022,Education Services,D1,10,10,Malaysia
+2022,Restaurants and Accommodation Services,D1,226,11,Malaysia
+2022,Insurance and Financial Services,D1,24,12,Malaysia
+2022,"Personal Care, Social Protection and Miscellaneous Goods and Services",D1,93,13,Malaysia
+2022,Food and Beverages,D2,655,01,Malaysia
+2022,Alcoholic Beverages and Tobacco,D2,56,02,Malaysia
+2022,Clothing and Footwear,D2,85,03,Malaysia
+2022,"Housing, Water, Electricity, Gas and Other Fuels",D2,663,04,Malaysia
+2022,"Furnishings, Household Equipment and Routine Household Maintenance",D2,107,05,Malaysia
+2022,Health,D2,76,06,Malaysia
+2022,Transport,D2,291,07,Malaysia
+2022,Information and Communication,D2,152,08,Malaysia
+2022,"Recreation, Sport and Culture",D2,47,09,Malaysia
+2022,Education Services,D2,21,10,Malaysia
+2022,Restaurants and Accommodation Services,D2,359,11,Malaysia
+2022,Insurance and Financial Services,D2,56,12,Malaysia
+2022,"Personal Care, Social Protection and Miscellaneous Goods and Services",D2,146,13,Malaysia
+2022,Food and Beverages,D3,727,01,Malaysia
+2022,Alcoholic Beverages and Tobacco,D3,71,02,Malaysia
+2022,Clothing and Footwear,D3,100,03,Malaysia
+2022,"Housing, Water, Electricity, Gas and Other Fuels",D3,761,04,Malaysia
+2022,"Furnishings, Household Equipment and Routine Household Maintenance",D3,137,05,Malaysia
+2022,Health,D3,93,06,Malaysia
+2022,Transport,D3,357,07,Malaysia
+2022,Information and Communication,D3,196,08,Malaysia
+2022,"Recreation, Sport and Culture",D3,64,09,Malaysia
+2022,Education Services,D3,29,10,Malaysia
+2022,Restaurants and Accommodation Services,D3,457,11,Malaysia
+2022,Insurance and Financial Services,D3,79,12,Malaysia
+2022,"Personal Care, Social Protection and Miscellaneous Goods and Services",D3,181,13,Malaysia
+2022,Food and Beverages,D4,788,01,Malaysia
+2022,Alcoholic Beverages and Tobacco,D4,80,02,Malaysia
+2022,Clothing and Footwear,D4,118,03,Malaysia
+2022,"Housing, Water, Electricity, Gas and Other Fuels",D4,843,04,Malaysia
+2022,"Furnishings, Household Equipment and Routine Household Maintenance",D4,161,05,Malaysia
+2022,Health,D4,100,06,Malaysia
+2022,Transport,D4,407,07,Malaysia
+2022,Information and Communication,D4,239,08,Malaysia
+2022,"Recreation, Sport and Culture",D4,82,09,Malaysia
+2022,Education Services,D4,40,10,Malaysia
+2022,Restaurants and Accommodation Services,D4,561,11,Malaysia
+2022,Insurance and Financial Services,D4,101,12,Malaysia
+2022,"Personal Care, Social Protection and Miscellaneous Goods and Services",D4,215,13,Malaysia
+2022,Food and Beverages,D5,831,01,Malaysia
+2022,Alcoholic Beverages and Tobacco,D5,92,02,Malaysia
+2022,Clothing and Footwear,D5,129,03,Malaysia
+2022,"Housing, Water, Electricity, Gas and Other Fuels",D5,943,04,Malaysia
+2022,"Furnishings, Household Equipment and Routine Household Maintenance",D5,185,05,Malaysia
+2022,Health,D5,117,06,Malaysia
+2022,Transport,D5,465,07,Malaysia
+2022,Information and Communication,D5,282,08,Malaysia
+2022,"Recreation, Sport and Culture",D5,96,09,Malaysia
+2022,Education Services,D5,47,10,Malaysia
+2022,Restaurants and Accommodation Services,D5,671,11,Malaysia
+2022,Insurance and Financial Services,D5,137,12,Malaysia
+2022,"Personal Care, Social Protection and Miscellaneous Goods and Services",D5,247,13,Malaysia
+2022,Food and Beverages,D6,878,01,Malaysia
+2022,Alcoholic Beverages and Tobacco,D6,100,02,Malaysia
+2022,Clothing and Footwear,D6,146,03,Malaysia
+2022,"Housing, Water, Electricity, Gas and Other Fuels",D6,1068,04,Malaysia
+2022,"Furnishings, Household Equipment and Routine Household Maintenance",D6,226,05,Malaysia
+2022,Health,D6,140,06,Malaysia
+2022,Transport,D6,535,07,Malaysia
+2022,Information and Communication,D6,331,08,Malaysia
+2022,"Recreation, Sport and Culture",D6,121,09,Malaysia
+2022,Education Services,D6,60,10,Malaysia
+2022,Restaurants and Accommodation Services,D6,801,11,Malaysia
+2022,Insurance and Financial Services,D6,172,12,Malaysia
+2022,"Personal Care, Social Protection and Miscellaneous Goods and Services",D6,294,13,Malaysia
+2022,Food and Beverages,D7,937,01,Malaysia
+2022,Alcoholic Beverages and Tobacco,D7,98,02,Malaysia
+2022,Clothing and Footwear,D7,161,03,Malaysia
+2022,"Housing, Water, Electricity, Gas and Other Fuels",D7,1220,04,Malaysia
+2022,"Furnishings, Household Equipment and Routine Household Maintenance",D7,258,05,Malaysia
+2022,Health,D7,157,06,Malaysia
+2022,Transport,D7,602,07,Malaysia
+2022,Information and Communication,D7,382,08,Malaysia
+2022,"Recreation, Sport and Culture",D7,150,09,Malaysia
+2022,Education Services,D7,74,10,Malaysia
+2022,Restaurants and Accommodation Services,D7,927,11,Malaysia
+2022,Insurance and Financial Services,D7,221,12,Malaysia
+2022,"Personal Care, Social Protection and Miscellaneous Goods and Services",D7,345,13,Malaysia
+2022,Food and Beverages,D8,948,01,Malaysia
+2022,Alcoholic Beverages and Tobacco,D8,113,02,Malaysia
+2022,Clothing and Footwear,D8,170,03,Malaysia
+2022,"Housing, Water, Electricity, Gas and Other Fuels",D8,1445,04,Malaysia
+2022,"Furnishings, Household Equipment and Routine Household Maintenance",D8,307,05,Malaysia
+2022,Health,D8,167,06,Malaysia
+2022,Transport,D8,696,07,Malaysia
+2022,Information and Communication,D8,456,08,Malaysia
+2022,"Recreation, Sport and Culture",D8,205,09,Malaysia
+2022,Education Services,D8,88,10,Malaysia
+2022,Restaurants and Accommodation Services,D8,1105,11,Malaysia
+2022,Insurance and Financial Services,D8,271,12,Malaysia
+2022,"Personal Care, Social Protection and Miscellaneous Goods and Services",D8,386,13,Malaysia
+2022,Food and Beverages,D9,993,01,Malaysia
+2022,Alcoholic Beverages and Tobacco,D9,123,02,Malaysia
+2022,Clothing and Footwear,D9,195,03,Malaysia
+2022,"Housing, Water, Electricity, Gas and Other Fuels",D9,1705,04,Malaysia
+2022,"Furnishings, Household Equipment and Routine Household Maintenance",D9,358,05,Malaysia
+2022,Health,D9,201,06,Malaysia
+2022,Transport,D9,816,07,Malaysia
+2022,Information and Communication,D9,556,08,Malaysia
+2022,"Recreation, Sport and Culture",D9,272,09,Malaysia
+2022,Education Services,D9,109,10,Malaysia
+2022,Restaurants and Accommodation Services,D9,1377,11,Malaysia
+2022,Insurance and Financial Services,D9,353,12,Malaysia
+2022,"Personal Care, Social Protection and Miscellaneous Goods and Services",D9,475,13,Malaysia
+2022,Food and Beverages,D10,1213,01,Malaysia
+2022,Alcoholic Beverages and Tobacco,D10,175,02,Malaysia
+2022,Clothing and Footwear,D10,272,03,Malaysia
+2022,"Housing, Water, Electricity, Gas and Other Fuels",D10,2898,04,Malaysia
+2022,"Furnishings, Household Equipment and Routine Household Maintenance",D10,669,05,Malaysia
+2022,Health,D10,326,06,Malaysia
+2022,Transport,D10,1653,07,Malaysia
+2022,Information and Communication,D10,756,08,Malaysia
+2022,"Recreation, Sport and Culture",D10,543,09,Malaysia
+2022,Education Services,D10,213,10,Malaysia
+2022,Restaurants and Accommodation Services,D10,1987,11,Malaysia
+2022,Insurance and Financial Services,D10,702,12,Malaysia
+2022,"Personal Care, Social Protection and Miscellaneous Goods and Services",D10,826,13,Malaysia
+2024,Food and Beverages,D1,540,01,Malaysia
+2024,Alcoholic Beverages and Tobacco,D1,39,02,Malaysia
+2024,Clothing and Footwear,D1,62,03,Malaysia
+2024,"Housing, Water, Electricity, Gas and Other Fuels",D1,639,04,Malaysia
+2024,"Furnishings, Household Equipment and Routine Household Maintenance",D1,88,05,Malaysia
+2024,Health,D1,60,06,Malaysia
+2024,Transport,D1,179,07,Malaysia
+2024,Information and Communication,D1,97,08,Malaysia
+2024,"Recreation, Sport and Culture",D1,26,09,Malaysia
+2024,Education Services,D1,21,10,Malaysia
+2024,Restaurants and Accommodation Services,D1,298,11,Malaysia
+2024,Insurance and Financial Services,D1,33,12,Malaysia
+2024,"Personal Care, Social Protection and Miscellaneous Goods and Services",D1,102,13,Malaysia
+2024,Food and Beverages,D2,694,01,Malaysia
+2024,Alcoholic Beverages and Tobacco,D2,58,02,Malaysia
+2024,Clothing and Footwear,D2,96,03,Malaysia
+2024,"Housing, Water, Electricity, Gas and Other Fuels",D2,753,04,Malaysia
+2024,"Furnishings, Household Equipment and Routine Household Maintenance",D2,126,05,Malaysia
+2024,Health,D2,77,06,Malaysia
+2024,Transport,D2,292,07,Malaysia
+2024,Information and Communication,D2,154,08,Malaysia
+2024,"Recreation, Sport and Culture",D2,50,09,Malaysia
+2024,Education Services,D2,25,10,Malaysia
+2024,Restaurants and Accommodation Services,D2,451,11,Malaysia
+2024,Insurance and Financial Services,D2,62,12,Malaysia
+2024,"Personal Care, Social Protection and Miscellaneous Goods and Services",D2,150,13,Malaysia
+2024,Food and Beverages,D3,766,01,Malaysia
+2024,Alcoholic Beverages and Tobacco,D3,72,02,Malaysia
+2024,Clothing and Footwear,D3,112,03,Malaysia
+2024,"Housing, Water, Electricity, Gas and Other Fuels",D3,878,04,Malaysia
+2024,"Furnishings, Household Equipment and Routine Household Maintenance",D3,146,05,Malaysia
+2024,Health,D3,92,06,Malaysia
+2024,Transport,D3,364,07,Malaysia
+2024,Information and Communication,D3,195,08,Malaysia
+2024,"Recreation, Sport and Culture",D3,70,09,Malaysia
+2024,Education Services,D3,30,10,Malaysia
+2024,Restaurants and Accommodation Services,D3,554,11,Malaysia
+2024,Insurance and Financial Services,D3,87,12,Malaysia
+2024,"Personal Care, Social Protection and Miscellaneous Goods and Services",D3,188,13,Malaysia
+2024,Food and Beverages,D4,831,01,Malaysia
+2024,Alcoholic Beverages and Tobacco,D4,79,02,Malaysia
+2024,Clothing and Footwear,D4,130,03,Malaysia
+2024,"Housing, Water, Electricity, Gas and Other Fuels",D4,967,04,Malaysia
+2024,"Furnishings, Household Equipment and Routine Household Maintenance",D4,179,05,Malaysia
+2024,Health,D4,110,06,Malaysia
+2024,Transport,D4,445,07,Malaysia
+2024,Information and Communication,D4,247,08,Malaysia
+2024,"Recreation, Sport and Culture",D4,88,09,Malaysia
+2024,Education Services,D4,41,10,Malaysia
+2024,Restaurants and Accommodation Services,D4,667,11,Malaysia
+2024,Insurance and Financial Services,D4,115,12,Malaysia
+2024,"Personal Care, Social Protection and Miscellaneous Goods and Services",D4,222,13,Malaysia
+2024,Food and Beverages,D5,890,01,Malaysia
+2024,Alcoholic Beverages and Tobacco,D5,87,02,Malaysia
+2024,Clothing and Footwear,D5,150,03,Malaysia
+2024,"Housing, Water, Electricity, Gas and Other Fuels",D5,1080,04,Malaysia
+2024,"Furnishings, Household Equipment and Routine Household Maintenance",D5,209,05,Malaysia
+2024,Health,D5,126,06,Malaysia
+2024,Transport,D5,490,07,Malaysia
+2024,Information and Communication,D5,289,08,Malaysia
+2024,"Recreation, Sport and Culture",D5,117,09,Malaysia
+2024,Education Services,D5,55,10,Malaysia
+2024,Restaurants and Accommodation Services,D5,794,11,Malaysia
+2024,Insurance and Financial Services,D5,150,12,Malaysia
+2024,"Personal Care, Social Protection and Miscellaneous Goods and Services",D5,259,13,Malaysia
+2024,Food and Beverages,D6,928,01,Malaysia
+2024,Alcoholic Beverages and Tobacco,D6,95,02,Malaysia
+2024,Clothing and Footwear,D6,166,03,Malaysia
+2024,"Housing, Water, Electricity, Gas and Other Fuels",D6,1209,04,Malaysia
+2024,"Furnishings, Household Equipment and Routine Household Maintenance",D6,249,05,Malaysia
+2024,Health,D6,159,06,Malaysia
+2024,Transport,D6,580,07,Malaysia
+2024,Information and Communication,D6,345,08,Malaysia
+2024,"Recreation, Sport and Culture",D6,150,09,Malaysia
+2024,Education Services,D6,71,10,Malaysia
+2024,Restaurants and Accommodation Services,D6,960,11,Malaysia
+2024,Insurance and Financial Services,D6,197,12,Malaysia
+2024,"Personal Care, Social Protection and Miscellaneous Goods and Services",D6,308,13,Malaysia
+2024,Food and Beverages,D7,930,01,Malaysia
+2024,Alcoholic Beverages and Tobacco,D7,96,02,Malaysia
+2024,Clothing and Footwear,D7,164,03,Malaysia
+2024,"Housing, Water, Electricity, Gas and Other Fuels",D7,1383,04,Malaysia
+2024,"Furnishings, Household Equipment and Routine Household Maintenance",D7,273,05,Malaysia
+2024,Health,D7,151,06,Malaysia
+2024,Transport,D7,637,07,Malaysia
+2024,Information and Communication,D7,420,08,Malaysia
+2024,"Recreation, Sport and Culture",D7,199,09,Malaysia
+2024,Education Services,D7,90,10,Malaysia
+2024,Restaurants and Accommodation Services,D7,1115,11,Malaysia
+2024,Insurance and Financial Services,D7,304,12,Malaysia
+2024,"Personal Care, Social Protection and Miscellaneous Goods and Services",D7,322,13,Malaysia
+2024,Food and Beverages,D8,975,01,Malaysia
+2024,Alcoholic Beverages and Tobacco,D8,102,02,Malaysia
+2024,Clothing and Footwear,D8,172,03,Malaysia
+2024,"Housing, Water, Electricity, Gas and Other Fuels",D8,1547,04,Malaysia
+2024,"Furnishings, Household Equipment and Routine Household Maintenance",D8,300,05,Malaysia
+2024,Health,D8,163,06,Malaysia
+2024,Transport,D8,715,07,Malaysia
+2024,Information and Communication,D8,469,08,Malaysia
+2024,"Recreation, Sport and Culture",D8,219,09,Malaysia
+2024,Education Services,D8,110,10,Malaysia
+2024,Restaurants and Accommodation Services,D8,1247,11,Malaysia
+2024,Insurance and Financial Services,D8,354,12,Malaysia
+2024,"Personal Care, Social Protection and Miscellaneous Goods and Services",D8,376,13,Malaysia
+2024,Food and Beverages,D9,1048,01,Malaysia
+2024,Alcoholic Beverages and Tobacco,D9,112,02,Malaysia
+2024,Clothing and Footwear,D9,205,03,Malaysia
+2024,"Housing, Water, Electricity, Gas and Other Fuels",D9,1777,04,Malaysia
+2024,"Furnishings, Household Equipment and Routine Household Maintenance",D9,363,05,Malaysia
+2024,Health,D9,215,06,Malaysia
+2024,Transport,D9,891,07,Malaysia
+2024,Information and Communication,D9,545,08,Malaysia
+2024,"Recreation, Sport and Culture",D9,287,09,Malaysia
+2024,Education Services,D9,122,10,Malaysia
+2024,Restaurants and Accommodation Services,D9,1427,11,Malaysia
+2024,Insurance and Financial Services,D9,476,12,Malaysia
+2024,"Personal Care, Social Protection and Miscellaneous Goods and Services",D9,451,13,Malaysia
+2024,Food and Beverages,D10,1245,01,Malaysia
+2024,Alcoholic Beverages and Tobacco,D10,181,02,Malaysia
+2024,Clothing and Footwear,D10,283,03,Malaysia
+2024,"Housing, Water, Electricity, Gas and Other Fuels",D10,2945,04,Malaysia
+2024,"Furnishings, Household Equipment and Routine Household Maintenance",D10,707,05,Malaysia
+2024,Health,D10,347,06,Malaysia
+2024,Transport,D10,1641,07,Malaysia
+2024,Information and Communication,D10,775,08,Malaysia
+2024,"Recreation, Sport and Culture",D10,631,09,Malaysia
+2024,Education Services,D10,212,10,Malaysia
+2024,Restaurants and Accommodation Services,D10,2104,11,Malaysia
+2024,Insurance and Financial Services,D10,900,12,Malaysia
+2024,"Personal Care, Social Protection and Miscellaneous Goods and Services",D10,818,13,Malaysia
