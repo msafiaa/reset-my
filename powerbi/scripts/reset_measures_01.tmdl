@@ -1,0 +1,65 @@
+createOrReplace
+
+	ref table FloodTrends
+		measure 'Cumulative Flood Loss RM' = SUM(FloodTrends[loss_amount_rm])
+			formatString: "RM" #,0
+
+		measure 'Latest Flood Loss RM' = CALCULATE(SUM(FloodTrends[loss_amount_rm]), FloodTrends[year] = 2025)
+			formatString: "RM" #,0
+
+		measure 'National YoY 2025' = CALCULATE(MAX(FloodTrends[yoy_change_pct]), FloodTrends[year] = 2025) / 100
+			formatString: 0.00%
+
+	ref table DamageComposition
+		measure 'Category Loss RM' = SUM(DamageComposition[loss_amount_rm])
+			formatString: "RM" #,0
+
+		measure 'Category Share' = IF(HASONEVALUE(DamageComposition[year]), DIVIDE(SUM(DamageComposition[loss_amount_rm]), MAX(DamageComposition[category_total_rm])))
+			formatString: 0.0%
+
+	ref table DamageComparison
+		measure 'Infrastructure Change 2025' = CALCULATE(MAX(DamageComparison[change_pct]), FILTER(ALL(DamageComparison), CONTAINSSTRING(DamageComparison[damage_category], "infrastructure"))) / 100
+			formatString: 0.00%
+
+	ref table StateLosses
+		measure 'State Loss RM' = SUM(StateLosses[loss_amount_rm])
+			formatString: "RM" #,0
+
+	ref table HouseholdBenchmark
+		measure 'Mean Household Income' = SELECTEDVALUE(HouseholdBenchmark[mean_income_rm])
+			formatString: "RM" #,0
+
+		measure 'Median Household Income' = SELECTEDVALUE(HouseholdBenchmark[median_income_rm])
+			formatString: "RM" #,0
+
+		measure 'Mean Household Expenditure' = SELECTEDVALUE(HouseholdBenchmark[mean_expenditure_rm])
+			formatString: "RM" #,0
+
+		measure 'Income Expenditure Gap' = SELECTEDVALUE(HouseholdBenchmark[income_expenditure_gap_rm])
+			formatString: "RM" #,0
+
+		measure 'Consumption Burden' = SELECTEDVALUE(HouseholdBenchmark[expenditure_to_income_pct])/ 100
+			formatString: 0.00%
+
+	ref table Expenditure
+		measure 'Category Expenditure RM' = SELECTEDVALUE(Expenditure[expenditure_amount_rm])
+			formatString: "RM" #,0
+
+	ref table OccupationalSalary
+		measure 'Median Occupational Salary' = SELECTEDVALUE(OccupationalSalary[median_salary_rm])
+			formatString: "RM" #,0
+
+	ref table LossInput
+		measure 'Selected Loss RM' = SELECTEDVALUE(LossInput[amount_rm], 6000)
+			formatString: "RM" #,0
+
+		measure 'Selected Funds RM' = SELECTEDVALUE(FundsInput[amount_rm], 3000)
+			formatString: "RM" #,0
+
+		measure 'Selected Monthly RM' = SELECTEDVALUE(MonthlyInput[amount_rm], 500)
+			formatString: "RM" #,0
+
+	ref table ValidationResults
+		measure 'Passed Tests' = CALCULATE(COUNTROWS(ValidationResults), ValidationResults[status] = "PASS")
+			formatString: 0
+

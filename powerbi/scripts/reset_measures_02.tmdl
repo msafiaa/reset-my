@@ -1,0 +1,31 @@
+createOrReplace
+
+	ref table HouseholdBenchmark
+		measure 'D1 Income 2024' = CALCULATE([Mean Household Income], HouseholdBenchmark[year] = 2024, HouseholdBenchmark[income_group] = "D1")
+			formatString: "RM" #,0
+
+		measure 'D1 Expenditure 2024' = CALCULATE([Mean Household Expenditure], HouseholdBenchmark[year] = 2024, HouseholdBenchmark[income_group] = "D1")
+			formatString: "RM" #,0
+
+		measure 'D1 Gap 2024' = CALCULATE([Income Expenditure Gap], HouseholdBenchmark[year] = 2024, HouseholdBenchmark[income_group] = "D1")
+			formatString: "RM" #,0
+
+		measure 'D1 Burden 2024' = CALCULATE([Consumption Burden], HouseholdBenchmark[year] = 2024, HouseholdBenchmark[income_group] = "D1")
+			formatString: 0.00%
+
+	ref table LossInput
+		measure 'Simulated Coverage' = IF([Selected Loss RM] > 0, MIN(1, DIVIDE([Selected Funds RM], [Selected Loss RM])))
+			formatString: 0.0%
+
+		measure 'Simulated Funding Gap' = MAX(0, [Selected Loss RM] - [Selected Funds RM])
+			formatString: "RM" #,0
+
+		measure 'Funding Closure Months' = IF(MAX(0, [Selected Loss RM] - [Selected Funds RM]) = 0, 0, IF([Selected Monthly RM] > 0, ROUNDUP(DIVIDE(MAX(0, [Selected Loss RM] - [Selected Funds RM]), [Selected Monthly RM]), 0)))
+			formatString: 0
+
+		measure 'Funding Closure Status' = SWITCH(TRUE(), MAX(0, [Selected Loss RM] - [Selected Funds RM]) = 0, "Fully funded", [Selected Monthly RM] = 0, "No recovery contribution", "Funding gap remains")
+
+	ref table DisasterBurden
+		measure 'Interactive Financial Burden' = DIVIDE([Selected Loss RM], CALCULATE(SELECTEDVALUE(DisasterBurden[median_income_rm]), REMOVEFILTERS(DisasterBurden[scenario_loss_rm])))
+			formatString: 0.0%
+

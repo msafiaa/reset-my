@@ -1,0 +1,17 @@
+{
+  "name": "RESET MY - Deep Ocean",
+  "dataColors": [
+    "#6DC8B5",
+    "#729FBE",
+    "#E9BC75",
+    "#D96C6C",
+    "#A8C5D0",
+    "#9B8CB8"
+  ],
+  "background": "#102A35",
+  "foreground": "#F4F7F8",
+  "tableAccent": "#6DC8B5",
+  "good": "#6DC8B5",
+  "neutral": "#E9BC75",
+  "bad": "#D96C6C"
+}

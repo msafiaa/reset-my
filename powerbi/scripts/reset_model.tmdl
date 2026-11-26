@@ -1,0 +1,989 @@
+createOrReplace
+
+	table FloodTrends
+		column year
+			dataType: int64
+			sourceColumn: year
+			summarizeBy: none
+
+		column state
+			dataType: string
+			sourceColumn: state
+			summarizeBy: none
+
+		column damage_category
+			dataType: string
+			sourceColumn: damage_category
+			summarizeBy: none
+
+		column loss_amount_rm
+			dataType: int64
+			sourceColumn: loss_amount_rm
+			summarizeBy: none
+
+		column geography_level
+			dataType: string
+			sourceColumn: geography_level
+			summarizeBy: none
+
+		column record_type
+			dataType: string
+			sourceColumn: record_type
+			summarizeBy: none
+
+		column coverage_scope
+			dataType: string
+			sourceColumn: coverage_scope
+			summarizeBy: none
+
+		column source_reference
+			dataType: string
+			sourceColumn: source_reference
+			summarizeBy: none
+
+		column publication_year
+			dataType: int64
+			sourceColumn: publication_year
+			summarizeBy: none
+
+		column original_unit
+			dataType: string
+			sourceColumn: original_unit
+			summarizeBy: none
+
+		column loss_amount_original
+			dataType: double
+			sourceColumn: loss_amount_original
+			summarizeBy: none
+
+		column source_version
+			dataType: string
+			sourceColumn: source_version
+			summarizeBy: none
+
+		column value_status
+			dataType: string
+			sourceColumn: value_status
+			summarizeBy: none
+
+		column loss_rm_million
+			dataType: double
+			sourceColumn: loss_rm_million
+			summarizeBy: none
+
+		column previous_year_loss_rm
+			dataType: double
+			sourceColumn: previous_year_loss_rm
+			summarizeBy: none
+
+		column absolute_change_rm
+			dataType: double
+			sourceColumn: absolute_change_rm
+			summarizeBy: none
+
+		column yoy_change_pct
+			dataType: double
+			sourceColumn: yoy_change_pct
+			summarizeBy: none
+
+		partition FloodTrends = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\before\national_flood_trends.csv"), [Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", Int64.Type}, {"state", type text}, {"damage_category", type text}, {"loss_amount_rm", Int64.Type}, {"geography_level", type text}, {"record_type", type text}, {"coverage_scope", type text}, {"source_reference", type text}, {"publication_year", Int64.Type}, {"original_unit", type text}, {"loss_amount_original", type number}, {"source_version", type text}, {"value_status", type text}, {"loss_rm_million", type number}, {"previous_year_loss_rm", type number}, {"absolute_change_rm", type number}, {"yoy_change_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	table DamageComposition
+		column year
+			dataType: int64
+			sourceColumn: year
+			summarizeBy: none
+
+		column state
+			dataType: string
+			sourceColumn: state
+			summarizeBy: none
+
+		column damage_category
+			dataType: string
+			sourceColumn: damage_category
+			summarizeBy: none
+
+		column loss_amount_rm
+			dataType: int64
+			sourceColumn: loss_amount_rm
+			summarizeBy: none
+
+		column geography_level
+			dataType: string
+			sourceColumn: geography_level
+			summarizeBy: none
+
+		column record_type
+			dataType: string
+			sourceColumn: record_type
+			summarizeBy: none
+
+		column coverage_scope
+			dataType: string
+			sourceColumn: coverage_scope
+			summarizeBy: none
+
+		column source_reference
+			dataType: string
+			sourceColumn: source_reference
+			summarizeBy: none
+
+		column publication_year
+			dataType: int64
+			sourceColumn: publication_year
+			summarizeBy: none
+
+		column original_unit
+			dataType: string
+			sourceColumn: original_unit
+			summarizeBy: none
+
+		column loss_amount_original
+			dataType: double
+			sourceColumn: loss_amount_original
+			summarizeBy: none
+
+		column source_version
+			dataType: string
+			sourceColumn: source_version
+			summarizeBy: none
+
+		column value_status
+			dataType: string
+			sourceColumn: value_status
+			summarizeBy: none
+
+		column loss_rm_million
+			dataType: double
+			sourceColumn: loss_rm_million
+			summarizeBy: none
+
+		column category_total_rm
+			dataType: int64
+			sourceColumn: category_total_rm
+			summarizeBy: none
+
+		column contribution_pct
+			dataType: double
+			sourceColumn: contribution_pct
+			summarizeBy: none
+
+		partition DamageComposition = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\before\flood_damage_composition.csv"), [Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", Int64.Type}, {"state", type text}, {"damage_category", type text}, {"loss_amount_rm", Int64.Type}, {"geography_level", type text}, {"record_type", type text}, {"coverage_scope", type text}, {"source_reference", type text}, {"publication_year", Int64.Type}, {"original_unit", type text}, {"loss_amount_original", type number}, {"source_version", type text}, {"value_status", type text}, {"loss_rm_million", type number}, {"category_total_rm", Int64.Type}, {"contribution_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	table DamageComparison
+		column damage_category
+			dataType: string
+			sourceColumn: damage_category
+			summarizeBy: none
+
+		column loss_2024_rm_million
+			dataType: double
+			sourceColumn: loss_2024_rm_million
+			summarizeBy: none
+
+		column loss_2025_rm_million
+			dataType: double
+			sourceColumn: loss_2025_rm_million
+			summarizeBy: none
+
+		column absolute_change_rm_million
+			dataType: double
+			sourceColumn: absolute_change_rm_million
+			summarizeBy: none
+
+		column change_pct
+			dataType: double
+			sourceColumn: change_pct
+			summarizeBy: none
+
+		partition DamageComparison = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\before\damage_category_comparison.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"damage_category", type text}, {"loss_2024_rm_million", type number}, {"loss_2025_rm_million", type number}, {"absolute_change_rm_million", type number}, {"change_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	table StateLosses
+		column year
+			dataType: int64
+			sourceColumn: year
+			summarizeBy: none
+
+		column state
+			dataType: string
+			sourceColumn: state
+			summarizeBy: none
+
+		column damage_category
+			dataType: string
+			sourceColumn: damage_category
+			summarizeBy: none
+
+		column loss_amount_rm
+			dataType: int64
+			sourceColumn: loss_amount_rm
+			summarizeBy: none
+
+		column geography_level
+			dataType: string
+			sourceColumn: geography_level
+			summarizeBy: none
+
+		column record_type
+			dataType: string
+			sourceColumn: record_type
+			summarizeBy: none
+
+		column coverage_scope
+			dataType: string
+			sourceColumn: coverage_scope
+			summarizeBy: none
+
+		column source_reference
+			dataType: string
+			sourceColumn: source_reference
+			summarizeBy: none
+
+		column publication_year
+			dataType: int64
+			sourceColumn: publication_year
+			summarizeBy: none
+
+		column original_unit
+			dataType: string
+			sourceColumn: original_unit
+			summarizeBy: none
+
+		column loss_amount_original
+			dataType: double
+			sourceColumn: loss_amount_original
+			summarizeBy: none
+
+		column source_version
+			dataType: string
+			sourceColumn: source_version
+			summarizeBy: none
+
+		column value_status
+			dataType: string
+			sourceColumn: value_status
+			summarizeBy: none
+
+		column loss_rm_million
+			dataType: double
+			sourceColumn: loss_rm_million
+			summarizeBy: none
+
+		column rank
+			dataType: int64
+			sourceColumn: rank
+			summarizeBy: none
+
+		partition StateLosses = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\before\state_flood_losses_2025.csv"), [Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", Int64.Type}, {"state", type text}, {"damage_category", type text}, {"loss_amount_rm", Int64.Type}, {"geography_level", type text}, {"record_type", type text}, {"coverage_scope", type text}, {"source_reference", type text}, {"publication_year", Int64.Type}, {"original_unit", type text}, {"loss_amount_original", type number}, {"source_version", type text}, {"value_status", type text}, {"loss_rm_million", type number}, {"rank", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	table HouseholdBenchmark
+		column year
+			dataType: int64
+			sourceColumn: year
+			summarizeBy: none
+
+		column income_group
+			dataType: string
+			sourceColumn: income_group
+			summarizeBy: none
+			sortByColumn: decile_order
+
+		column mean_income_rm
+			dataType: int64
+			sourceColumn: mean_income_rm
+			summarizeBy: none
+
+		column median_income_rm
+			dataType: int64
+			sourceColumn: median_income_rm
+			summarizeBy: none
+
+		column group_type
+			dataType: string
+			sourceColumn: group_type
+			summarizeBy: none
+
+		column geography
+			dataType: string
+			sourceColumn: geography
+			summarizeBy: none
+
+		column decile_order
+			dataType: int64
+			sourceColumn: decile_order
+			summarizeBy: none
+
+		column mean_expenditure_rm
+			dataType: int64
+			sourceColumn: mean_expenditure_rm
+			summarizeBy: none
+
+		column income_expenditure_gap_rm
+			dataType: int64
+			sourceColumn: income_expenditure_gap_rm
+			summarizeBy: none
+
+		column expenditure_to_income_pct
+			dataType: double
+			sourceColumn: expenditure_to_income_pct
+			summarizeBy: none
+
+		column core_spending_rm
+			dataType: int64
+			sourceColumn: core_spending_rm
+			summarizeBy: none
+
+		column core_spending_share_pct
+			dataType: double
+			sourceColumn: core_spending_share_pct
+			summarizeBy: none
+
+		column gap_to_income_pct
+			dataType: double
+			sourceColumn: gap_to_income_pct
+			summarizeBy: none
+
+		partition HouseholdBenchmark = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\current\financial_vulnerability_benchmark.csv"), [Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", Int64.Type}, {"income_group", type text}, {"mean_income_rm", Int64.Type}, {"median_income_rm", Int64.Type}, {"group_type", type text}, {"geography", type text}, {"decile_order", Int64.Type}, {"mean_expenditure_rm", Int64.Type}, {"income_expenditure_gap_rm", Int64.Type}, {"expenditure_to_income_pct", type number}, {"core_spending_rm", Int64.Type}, {"core_spending_share_pct", type number}, {"gap_to_income_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	table Expenditure
+		column year
+			dataType: int64
+			sourceColumn: year
+			summarizeBy: none
+
+		column expenditure_category
+			dataType: string
+			sourceColumn: expenditure_category
+			summarizeBy: none
+
+		column income_group
+			dataType: string
+			sourceColumn: income_group
+			summarizeBy: none
+
+		column expenditure_amount_rm
+			dataType: int64
+			sourceColumn: expenditure_amount_rm
+			summarizeBy: none
+
+		column category_code
+			dataType: string
+			sourceColumn: category_code
+			summarizeBy: none
+
+		column geography
+			dataType: string
+			sourceColumn: geography
+			summarizeBy: none
+
+		column official_total_rm
+			dataType: int64
+			sourceColumn: official_total_rm
+			summarizeBy: none
+
+		column expenditure_share_pct
+			dataType: double
+			sourceColumn: expenditure_share_pct
+			summarizeBy: none
+
+		partition Expenditure = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\current\expenditure_composition.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", Int64.Type}, {"expenditure_category", type text}, {"income_group", type text}, {"expenditure_amount_rm", Int64.Type}, {"category_code", type text}, {"geography", type text}, {"official_total_rm", Int64.Type}, {"expenditure_share_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	table HouseholdComparison
+		column year_2022
+			dataType: int64
+			sourceColumn: year_2022
+			summarizeBy: none
+
+		column income_group
+			dataType: string
+			sourceColumn: income_group
+			summarizeBy: none
+
+		column mean_income_rm_2022
+			dataType: int64
+			sourceColumn: mean_income_rm_2022
+			summarizeBy: none
+
+		column median_income_rm_2022
+			dataType: int64
+			sourceColumn: median_income_rm_2022
+			summarizeBy: none
+
+		column group_type_2022
+			dataType: string
+			sourceColumn: group_type_2022
+			summarizeBy: none
+
+		column geography
+			dataType: string
+			sourceColumn: geography
+			summarizeBy: none
+
+		column decile_order_2022
+			dataType: int64
+			sourceColumn: decile_order_2022
+			summarizeBy: none
+
+		column mean_expenditure_rm_2022
+			dataType: int64
+			sourceColumn: mean_expenditure_rm_2022
+			summarizeBy: none
+
+		column income_expenditure_gap_rm_2022
+			dataType: int64
+			sourceColumn: income_expenditure_gap_rm_2022
+			summarizeBy: none
+
+		column expenditure_to_income_pct_2022
+			dataType: double
+			sourceColumn: expenditure_to_income_pct_2022
+			summarizeBy: none
+
+		column year_2024
+			dataType: int64
+			sourceColumn: year_2024
+			summarizeBy: none
+
+		column mean_income_rm_2024
+			dataType: int64
+			sourceColumn: mean_income_rm_2024
+			summarizeBy: none
+
+		column median_income_rm_2024
+			dataType: int64
+			sourceColumn: median_income_rm_2024
+			summarizeBy: none
+
+		column group_type_2024
+			dataType: string
+			sourceColumn: group_type_2024
+			summarizeBy: none
+
+		column decile_order_2024
+			dataType: int64
+			sourceColumn: decile_order_2024
+			summarizeBy: none
+
+		column mean_expenditure_rm_2024
+			dataType: int64
+			sourceColumn: mean_expenditure_rm_2024
+			summarizeBy: none
+
+		column income_expenditure_gap_rm_2024
+			dataType: int64
+			sourceColumn: income_expenditure_gap_rm_2024
+			summarizeBy: none
+
+		column expenditure_to_income_pct_2024
+			dataType: double
+			sourceColumn: expenditure_to_income_pct_2024
+			summarizeBy: none
+
+		column income_growth_pct
+			dataType: double
+			sourceColumn: income_growth_pct
+			summarizeBy: none
+
+		column expenditure_growth_pct
+			dataType: double
+			sourceColumn: expenditure_growth_pct
+			summarizeBy: none
+
+		column gap_change_rm
+			dataType: int64
+			sourceColumn: gap_change_rm
+			summarizeBy: none
+
+		column ratio_change_pp
+			dataType: double
+			sourceColumn: ratio_change_pp
+			summarizeBy: none
+
+		partition HouseholdComparison = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\current\household_financial_comparison.csv"), [Delimiter=",", Columns=22, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year_2022", Int64.Type}, {"income_group", type text}, {"mean_income_rm_2022", Int64.Type}, {"median_income_rm_2022", Int64.Type}, {"group_type_2022", type text}, {"geography", type text}, {"decile_order_2022", Int64.Type}, {"mean_expenditure_rm_2022", Int64.Type}, {"income_expenditure_gap_rm_2022", Int64.Type}, {"expenditure_to_income_pct_2022", type number}, {"year_2024", Int64.Type}, {"mean_income_rm_2024", Int64.Type}, {"median_income_rm_2024", Int64.Type}, {"group_type_2024", type text}, {"decile_order_2024", Int64.Type}, {"mean_expenditure_rm_2024", Int64.Type}, {"income_expenditure_gap_rm_2024", Int64.Type}, {"expenditure_to_income_pct_2024", type number}, {"income_growth_pct", type number}, {"expenditure_growth_pct", type number}, {"gap_change_rm", Int64.Type}, {"ratio_change_pp", type number}}, "en-US")
+				in
+				    Typed
+
+	table OccupationalSalary
+		column year
+			dataType: int64
+			sourceColumn: year
+			summarizeBy: none
+
+		column occupation
+			dataType: string
+			sourceColumn: occupation
+			summarizeBy: none
+
+		column median_salary_rm
+			dataType: int64
+			sourceColumn: median_salary_rm
+			summarizeBy: none
+
+		column mean_salary_rm
+			dataType: int64
+			sourceColumn: mean_salary_rm
+			summarizeBy: none
+
+		column wage_recipients
+			dataType: int64
+			sourceColumn: wage_recipients
+			summarizeBy: none
+
+		partition OccupationalSalary = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\current\occupational_salary_latest.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", Int64.Type}, {"occupation", type text}, {"median_salary_rm", Int64.Type}, {"mean_salary_rm", Int64.Type}, {"wage_recipients", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	table DisasterBurden
+		column year
+			dataType: int64
+			sourceColumn: year
+			summarizeBy: none
+
+		column income_group
+			dataType: string
+			sourceColumn: income_group
+			summarizeBy: none
+			sortByColumn: decile_order
+
+		column decile_order
+			dataType: int64
+			sourceColumn: decile_order
+			summarizeBy: none
+
+		column median_income_rm
+			dataType: int64
+			sourceColumn: median_income_rm
+			summarizeBy: none
+
+		column scenario_loss_rm
+			dataType: int64
+			sourceColumn: scenario_loss_rm
+			summarizeBy: none
+
+		column disaster_financial_burden_pct
+			dataType: double
+			sourceColumn: disaster_financial_burden_pct
+			summarizeBy: none
+
+		column income_equivalent_months
+			dataType: double
+			sourceColumn: income_equivalent_months
+			summarizeBy: none
+
+		partition DisasterBurden = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\future\disaster_financial_burden.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", Int64.Type}, {"income_group", type text}, {"decile_order", Int64.Type}, {"median_income_rm", Int64.Type}, {"scenario_loss_rm", Int64.Type}, {"disaster_financial_burden_pct", type number}, {"income_equivalent_months", type number}}, "en-US")
+				in
+				    Typed
+
+	table DisruptionScenarios
+		column scenario
+			dataType: string
+			sourceColumn: scenario
+			summarizeBy: none
+			sortByColumn: scenario_order
+
+		column scenario_order
+			dataType: int64
+			sourceColumn: scenario_order
+			summarizeBy: none
+
+		column daily_income_loss_rm
+			dataType: int64
+			sourceColumn: daily_income_loss_rm
+			summarizeBy: none
+
+		column daily_extra_expense_rm
+			dataType: int64
+			sourceColumn: daily_extra_expense_rm
+			summarizeBy: none
+
+		column physical_damage_rm
+			dataType: int64
+			sourceColumn: physical_damage_rm
+			summarizeBy: none
+
+		column disruption_days
+			dataType: int64
+			sourceColumn: disruption_days
+			summarizeBy: none
+
+		column income_loss_rm
+			dataType: int64
+			sourceColumn: income_loss_rm
+			summarizeBy: none
+
+		column additional_expenses_rm
+			dataType: int64
+			sourceColumn: additional_expenses_rm
+			summarizeBy: none
+
+		column total_impact_rm
+			dataType: int64
+			sourceColumn: total_impact_rm
+			summarizeBy: none
+
+		column nonphysical_share_pct
+			dataType: double
+			sourceColumn: nonphysical_share_pct
+			summarizeBy: none
+
+		partition DisruptionScenarios = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\future\life_disruption_scenarios.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"scenario", type text}, {"scenario_order", Int64.Type}, {"daily_income_loss_rm", Int64.Type}, {"daily_extra_expense_rm", Int64.Type}, {"physical_damage_rm", Int64.Type}, {"disruption_days", Int64.Type}, {"income_loss_rm", Int64.Type}, {"additional_expenses_rm", Int64.Type}, {"total_impact_rm", Int64.Type}, {"nonphysical_share_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	table RecoveryScenarios
+		column scenario
+			dataType: string
+			sourceColumn: scenario
+			summarizeBy: none
+			sortByColumn: scenario_order
+
+		column scenario_order
+			dataType: int64
+			sourceColumn: scenario_order
+			summarizeBy: none
+
+		column total_impact_rm
+			dataType: int64
+			sourceColumn: total_impact_rm
+			summarizeBy: none
+
+		column emergency_funds_rm
+			dataType: int64
+			sourceColumn: emergency_funds_rm
+			summarizeBy: none
+
+		column confirmed_aid_rm
+			dataType: int64
+			sourceColumn: confirmed_aid_rm
+			summarizeBy: none
+
+		column available_funds_rm
+			dataType: int64
+			sourceColumn: available_funds_rm
+			summarizeBy: none
+
+		column readiness_score_pct
+			dataType: double
+			sourceColumn: readiness_score_pct
+			summarizeBy: none
+
+		column funding_gap_rm
+			dataType: int64
+			sourceColumn: funding_gap_rm
+			summarizeBy: none
+
+		column monthly_contribution_rm
+			dataType: int64
+			sourceColumn: monthly_contribution_rm
+			summarizeBy: none
+
+		column recovery_months
+			dataType: int64
+			sourceColumn: recovery_months
+			summarizeBy: none
+
+		column recovery_status
+			dataType: string
+			sourceColumn: recovery_status
+			summarizeBy: none
+
+		partition RecoveryScenarios = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\future\recovery_scenarios.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"scenario", type text}, {"scenario_order", Int64.Type}, {"total_impact_rm", Int64.Type}, {"emergency_funds_rm", Int64.Type}, {"confirmed_aid_rm", Int64.Type}, {"available_funds_rm", Int64.Type}, {"readiness_score_pct", type number}, {"funding_gap_rm", Int64.Type}, {"monthly_contribution_rm", Int64.Type}, {"recovery_months", Int64.Type}, {"recovery_status", type text}}, "en-US")
+				in
+				    Typed
+
+	table Sensitivity
+		column scenario
+			dataType: string
+			sourceColumn: scenario
+			summarizeBy: none
+			sortByColumn: scenario_order
+
+		column scenario_order
+			dataType: int64
+			sourceColumn: scenario_order
+			summarizeBy: none
+
+		column total_impact_rm
+			dataType: int64
+			sourceColumn: total_impact_rm
+			summarizeBy: none
+
+		column emergency_funds_rm
+			dataType: int64
+			sourceColumn: emergency_funds_rm
+			summarizeBy: none
+
+		column confirmed_aid_rm
+			dataType: int64
+			sourceColumn: confirmed_aid_rm
+			summarizeBy: none
+
+		column available_funds_rm
+			dataType: int64
+			sourceColumn: available_funds_rm
+			summarizeBy: none
+
+		column readiness_score_pct
+			dataType: double
+			sourceColumn: readiness_score_pct
+			summarizeBy: none
+
+		column funding_gap_rm
+			dataType: int64
+			sourceColumn: funding_gap_rm
+			summarizeBy: none
+
+		column monthly_contribution_rm
+			dataType: int64
+			sourceColumn: monthly_contribution_rm
+			summarizeBy: none
+
+		column recovery_months
+			dataType: double
+			sourceColumn: recovery_months
+			summarizeBy: none
+
+		column recovery_status
+			dataType: string
+			sourceColumn: recovery_status
+			summarizeBy: none
+
+		partition Sensitivity = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\future\multivariable_sensitivity.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"scenario", type text}, {"scenario_order", Int64.Type}, {"total_impact_rm", Int64.Type}, {"emergency_funds_rm", Int64.Type}, {"confirmed_aid_rm", Int64.Type}, {"available_funds_rm", Int64.Type}, {"readiness_score_pct", type number}, {"funding_gap_rm", Int64.Type}, {"monthly_contribution_rm", Int64.Type}, {"recovery_months", type number}, {"recovery_status", type text}}, "en-US")
+				in
+				    Typed
+
+	table CommunityAllocation
+		column household_id
+			dataType: string
+			sourceColumn: household_id
+			summarizeBy: none
+
+		column funding_gap_rm
+			dataType: int64
+			sourceColumn: funding_gap_rm
+			summarizeBy: none
+
+		column strategy
+			dataType: string
+			sourceColumn: strategy
+			summarizeBy: none
+
+		column budget_rm
+			dataType: int64
+			sourceColumn: budget_rm
+			summarizeBy: none
+
+		column assistance_allocated_rm
+			dataType: double
+			sourceColumn: assistance_allocated_rm
+			summarizeBy: none
+
+		column remaining_gap_rm
+			dataType: double
+			sourceColumn: remaining_gap_rm
+			summarizeBy: none
+
+		column fully_funded
+			dataType: boolean
+			sourceColumn: fully_funded
+			summarizeBy: none
+
+		partition CommunityAllocation = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\future\community_assistance_allocation.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"household_id", type text}, {"funding_gap_rm", Int64.Type}, {"strategy", type text}, {"budget_rm", Int64.Type}, {"assistance_allocated_rm", type number}, {"remaining_gap_rm", type number}, {"fully_funded", type logical}}, "en-US")
+				in
+				    Typed
+
+	table CommunitySummary
+		column strategy
+			dataType: string
+			sourceColumn: strategy
+			summarizeBy: none
+
+		column households
+			dataType: int64
+			sourceColumn: households
+			summarizeBy: none
+
+		column total_need_rm
+			dataType: int64
+			sourceColumn: total_need_rm
+			summarizeBy: none
+
+		column allocated_rm
+			dataType: double
+			sourceColumn: allocated_rm
+			summarizeBy: none
+
+		column remaining_gap_rm
+			dataType: double
+			sourceColumn: remaining_gap_rm
+			summarizeBy: none
+
+		column fully_funded_households
+			dataType: int64
+			sourceColumn: fully_funded_households
+			summarizeBy: none
+
+		column unused_budget_rm
+			dataType: double
+			sourceColumn: unused_budget_rm
+			summarizeBy: none
+
+		partition CommunitySummary = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\future\community_allocation_summary.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"strategy", type text}, {"households", Int64.Type}, {"total_need_rm", Int64.Type}, {"allocated_rm", type number}, {"remaining_gap_rm", type number}, {"fully_funded_households", Int64.Type}, {"unused_budget_rm", type number}}, "en-US")
+				in
+				    Typed
+
+	table ValidationResults
+		column test
+			dataType: string
+			sourceColumn: test
+			summarizeBy: none
+
+		column status
+			dataType: string
+			sourceColumn: status
+			summarizeBy: none
+
+		column detail
+			dataType: double
+			sourceColumn: detail
+			summarizeBy: none
+
+		partition ValidationResults = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Desktop\RESET MY\reset-my\analytics\outputs\validation\model_validation_results.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"test", type text}, {"status", type text}, {"detail", type number}}, "en-US")
+				in
+				    Typed
+
+	table LossInput
+		column amount_rm
+			dataType: int64
+			sourceColumn: amount_rm
+			summarizeBy: none
+
+		partition LossInput = m
+			mode: import
+			source =
+				Table.TransformColumnTypes(Table.FromList(List.Numbers(0, 61, 500), Splitter.SplitByNothing(), {"amount_rm"}), {{"amount_rm", Int64.Type}})
+
+	table FundsInput
+		column amount_rm
+			dataType: int64
+			sourceColumn: amount_rm
+			summarizeBy: none
+
+		partition FundsInput = m
+			mode: import
+			source =
+				Table.TransformColumnTypes(Table.FromList(List.Numbers(0, 41, 500), Splitter.SplitByNothing(), {"amount_rm"}), {{"amount_rm", Int64.Type}})
+
+	table MonthlyInput
+		column amount_rm
+			dataType: int64
+			sourceColumn: amount_rm
+			summarizeBy: none
+
+		partition MonthlyInput = m
+			mode: import
+			source =
+				Table.TransformColumnTypes(Table.FromList(List.Numbers(0, 31, 100), Splitter.SplitByNothing(), {"amount_rm"}), {{"amount_rm", Int64.Type}})
