@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESET MY — Malaysia's Disaster Disruption & Recovery Intelligence System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Top Announcement Banner -->
+  <aside class="announcement-bar" aria-label="Announcement">
+    <div class="container d-flex justify-between align-center">
+      <span><strong>MDIT 2026 Datathon Entry:</strong> RESET MY — The rain stops. The consequences don't.</span>
+      <span class="badge-pill">Powered by DOSM & METMalaysia Open Data</span>
+    </div>
+  </aside>
+
+  <!-- Navigation Bar -->
+  <header class="header">
+    <div class="container d-flex justify-between align-center">
+      <div class="brand">
+        <span class="brand-logo">RESET<span>.MY</span></span>
+        <span class="brand-tagline">Disaster Disruption & Recovery Intelligence</span>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="hero-overview">Overview</button>
+        <button class="nav-btn" data-tab="weather-module">Weather</button>
+        <button class="nav-btn" data-tab="simulator-module">Simulator</button>
+        <button class="nav-btn" data-tab="recovery-module">Recovery</button>
+        <button class="nav-btn" data-tab="community-module">Aid Lab</button>
+        <button class="nav-btn" data-tab="api-module">API Docs</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">PHASE 01 PREPARE &bull; PHASE 02 RESPOND &bull; PHASE 03 RECOVER</span>
+        <h1 class="hero-title">Prepare Today. <span class="text-gradient">Recover Tomorrow.</span></h1>
+        <p class="hero-subtitle">
+          When life comes to a standstill, be ready to start again. 
+          RESET MY translates official Malaysian macroeconomic data into personalized disaster consequence assessments, financial stress-tests, and equitable recovery planning.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="switchTab('simulator-module')">Launch Life Disruption Simulator</button>
+          <button class="btn btn-outline" onclick="switchTab('weather-module')">Check METMalaysia Weather</button>
+        </div>
+
+        <!-- 2025 DOSM Fast Facts KPI Banner -->
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Flood Losses (2025)</span>
+            <span class="kpi-value text-red">RM 636.9M</span>
+            <span class="kpi-subtext">&darr; 31.8% vs 2024 (RM 933.4M)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Public Assets & Infrastructure</span>
+            <span class="kpi-value text-blue">RM 380.2M</span>
+            <span class="kpi-subtext">&uarr; 25.3% share of total losses</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Living Quarters (Housing)</span>
+            <span class="kpi-value text-amber">RM 183.8M</span>
+            <span class="kpi-subtext">28.9% direct household damage</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Agriculture & Crops</span>
+            <span class="kpi-value text-green">RM 52.6M</span>
+            <span class="kpi-subtext">Food supply disruption</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container with Tabs -->
+  <main class="container main-content">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: NATIONAL DISASTER INTELLIGENCE CENTRE (MODULE 1)               -->
+    <!-- ===================================================================== -->
+    <div class="tab-panel active" id="hero-overview">
+      <div class="section-header">
+        <div>
+          <h2>Module 1 — National Disaster Intelligence Centre</h2>
+          <p class="section-desc">Official flood impact time-series and socioeconomic vulnerability benchmarks (DOSM 2021–2025).</p>
+        </div>
+        <span class="tag">DESCRIPTIVE & DIAGNOSTIC ANALYTICS</span>
+      </div>
+
+      <div class="grid-2-col">
+        <!-- Historical Trend Card -->
+        <div class="card">
+          <div class="card-title">National Flood Losses Trend (2021 – 2025)</div>
+          <p class="text-muted small">Department of Statistics Malaysia (DOSM) Special Flood Impact Reports</p>
+          <div class="trend-bars" id="trendBars">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="card-footer-note">
+            <em>Insight:</em> While total 2025 losses dropped compared to 2024, public infrastructure and asset restoration increased, demonstrating compounding state repair burdens.
+          </div>
+        </div>
+
+        <!-- Category Breakdown Card -->
+        <div class="card">
+          <div class="card-title">2025 Economic Loss Breakdown by Category</div>
+          <p class="text-muted small">Distribution of RM 636.9 Million in verified damages</p>
+          <div class="category-list" id="categoryList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Disaster Affordability Across Deciles Card -->
+      <div class="card mt-4">
+        <div class="d-flex justify-between align-center flex-wrap">
+          <div>
+            <div class="card-title">Same Disaster, Different Financial Burdens</div>
+            <p class="text-muted small">Simulating an identical disaster loss across Malaysia's 10 Household Income Deciles (DOSM 2024)</p>
+          </div>
+          <div class="d-flex align-center gap-2">
+            <label for="affordabilityInput" class="small bold">Hypothetical Loss Amount (RM):</label>
+            <input type="number" id="affordabilityInput" value="5000" step="500" class="input-sm" onchange="loadAffordability()">
+            <button class="btn btn-sm btn-primary" onclick="loadAffordability()">Calculate</button>
+          </div>
+        </div>
+
+        <div class="insight-box mt-3" id="affordabilityInsight">
+          Loading official DOSM decile burden calculations...
+        </div>
+
+        <div class="table-responsive mt-3">
+          <table class="data-table" id="affordabilityTable">
+            <thead>
+              <tr>
+                <th>Decile Group</th>
+                <th>Classification</th>
+                <th>Median Monthly Income</th>
+                <th>Months of Income Absorbed</th>
+                <th>% of Annual Income</th>
+                <th>Vulnerability Severity</th>
+              </tr>
+            </thead>
+            <tbody id="affordabilityBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: METMALAYSIA WEATHER INTELLIGENCE (MODULE 2)                    -->
+    <!-- ===================================================================== -->
+    <div class="tab-panel" id="weather-module">
+      <div class="section-header">
+        <div>
+          <h2>Module 2 — Weather Intelligence & Early Warning</h2>
+          <p class="section-desc">Official weather forecasts and monsoon alert levels from METMalaysia Open Data API.</p>
+        </div>
+        <span class="tag">REAL-TIME SITUATIONAL AWARENESS</span>
+      </div>
+
+      <div class="grid-2-col">
+        <!-- Weather Alerts -->
+        <div class="card">
+          <div class="card-title">Active METMalaysia Weather Warnings</div>
+          <p class="text-muted small">Amaran Hujan Berterusan (Continuous Rain Warnings)</p>
+          <div id="weatherWarningsContainer" class="mt-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- 7-Day Forecast Explorer -->
+        <div class="card">
+          <div class="d-flex justify-between align-center">
+            <div class="card-title">7-Day Forecast by State</div>
+            <select id="stateSelect" class="input-select" onchange="loadStateForecast()">
+              <option value="Kelantan">Kelantan</option>
+              <option value="Terengganu">Terengganu</option>
+              <option value="Pahang">Pahang</option>
+              <option value="Selangor">Selangor</option>
+              <option value="Johor">Johor</option>
+              <option value="Kedah">Kedah</option>
+              <option value="Perak">Perak</option>
+              <option value="Pulau Pinang">Pulau Pinang</option>
+              <option value="Perlis">Perlis</option>
+              <option value="Melaka">Melaka</option>
+              <option value="Negeri Sembilan">Negeri Sembilan</option>
+              <option value="Sabah">Sabah</option>
+              <option value="Sarawak">Sarawak</option>
+              <option value="W.P. Kuala Lumpur">W.P. Kuala Lumpur</option>
+            </select>
+          </div>
+
+          <div id="stateForecastSummary" class="mt-3">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="mt-4">
+            <div class="bold mb-2">Recommended Preparedness Actions</div>
+            <ul class="checklist" id="weatherChecklist">
+              <!-- Rendered by JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: LIFE DISRUPTION SIMULATOR & DOMINO EXPLORER (MODULE 3 & 4)     -->
+    <!-- ===================================================================== -->
+    <div class="tab-panel" id="simulator-module">
+      <div class="section-header">
+        <div>
+          <h2>Module 3 & 4 — Life Disruption Simulator & Domino Explorer</h2>
+          <p class="section-desc">The core analytical innovation: personal disruption modeling and cascading socioeconomic consequences.</p>
+        </div>
+        <span class="tag tag-accent">SIGNATURE INNOVATION</span>
+      </div>
+
+      <!-- Profile Selector -->
+      <div class="profile-tabs mb-4">
+        <span class="small bold mr-2 text-muted">Select Profile Archetype:</span>
+        <button class="profile-btn active" data-profile="working_household" onclick="selectProfile('working_household')">Working Parent</button>
+        <button class="profile-btn" data-profile="gig_worker" onclick="selectProfile('gig_worker')">Gig Economy Worker</button>
+        <button class="profile-btn" data-profile="small_business" onclick="selectProfile('small_business')">Small Business (MSME)</button>
+        <button class="profile-btn" data-profile="student" onclick="selectProfile('student')">University Student</button>
+        <button class="profile-btn" data-profile="custom" onclick="selectProfile('custom')">Custom Input</button>
+      </div>
+
+      <div class="grid-2-col">
+        <!-- Interactive Inputs Panel -->
+        <div class="card">
+          <div class="card-title">Scenario Simulation Inputs</div>
+          <p class="text-muted small mb-3">Adjust parameters to simulate your specific financial exposure.</p>
+
+          <div class="form-group">
+            <div class="d-flex justify-between">
+              <label for="inputIncome">Daily Net Income Lost (RM):</label>
+              <span class="form-val" id="valIncome">RM 140</span>
+            </div>
+            <input type="range" id="inputIncome" min="0" max="600" step="10" value="140" oninput="runLiveSimulation()">
+          </div>
+
+          <div class="form-group">
+            <div class="d-flex justify-between">
+              <label for="inputDays">Disruption Duration (Days):</label>
+              <span class="form-val" id="valDays">10 days</span>
+            </div>
+            <input type="range" id="inputDays" min="1" max="45" step="1" value="10" oninput="runLiveSimulation()">
+          </div>
+
+          <div class="form-group">
+            <div class="d-flex justify-between">
+              <label for="inputDamage">Physical Damage to Assets / Home (RM):</label>
+              <span class="form-val" id="valDamage">RM 4,500</span>
+            </div>
+            <input type="range" id="inputDamage" min="0" max="30000" step="250" value="4500" oninput="runLiveSimulation()">
+          </div>
+
+          <div class="form-group">
+            <div class="d-flex justify-between">
+              <label for="inputExpenses">Additional Daily Emergency Expenses (RM):</label>
+              <span class="form-val" id="valExpenses">RM 60</span>
+            </div>
+            <input type="range" id="inputExpenses" min="0" max="250" step="5" value="60" oninput="runLiveSimulation()">
+          </div>
+
+          <hr class="divider">
+
+          <div class="form-group">
+            <div class="d-flex justify-between">
+              <label for="inputSavings">Emergency Savings Available (RM):</label>
+              <span class="form-val" id="valSavings">RM 3,500</span>
+            </div>
+            <input type="range" id="inputSavings" min="0" max="25000" step="250" value="3500" oninput="runLiveSimulation()">
+          </div>
+
+          <div class="form-group">
+            <div class="d-flex justify-between">
+              <label for="inputAssistance">Assumed Financial Assistance (NADMA BWI/Aid) (RM):</label>
+              <span class="form-val" id="valAssistance">RM 1,000</span>
+            </div>
+            <input type="range" id="inputAssistance" min="0" max="10000" step="250" value="1000" oninput="runLiveSimulation()">
+          </div>
+        </div>
+
+        <!-- Simulation Results Panel -->
+        <div class="card result-card">
+          <div class="card-title">Estimated Financial Exposure</div>
+
+          <!-- RRS Gauge & Badge -->
+          <div class="rrs-display mt-3">
+            <div class="rrs-score-circle" id="rrsCircle">
+              <span class="rrs-number" id="rrsNumber">68.2%</span>
+              <span class="rrs-label">RRS Score</span>
+            </div>
+            <div class="rrs-details">
+              <span class="badge" id="rrsTierBadge">MODERATE BUFFER</span>
+              <h3 id="rrsTierTitle" class="mt-1">Moderate Recovery Buffer</h3>
+              <p class="small text-muted" id="rrsAdvisoryText">Loading advisory...</p>
+            </div>
+          </div>
+
+          <!-- Financial Breakdown Table -->
+          <div class="breakdown-grid mt-4">
+            <div class="breakdown-item">
+              <span class="breakdown-lbl">Direct Physical Damage</span>
+              <span class="breakdown-val" id="outDamage">RM 4,500.00</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-lbl">Lost Income During Disruption</span>
+              <span class="breakdown-val text-red" id="outIncomeLoss">RM 1,400.00</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-lbl">Additional Living Expenses</span>
+              <span class="breakdown-val text-amber" id="outExpenses">RM 600.00</span>
+            </div>
+            <div class="breakdown-item total-row">
+              <span class="breakdown-lbl">Total Estimated Disruption Cost (L)</span>
+              <span class="breakdown-val bold" id="outTotalLoss">RM 6,500.00</span>
+            </div>
+
+            <div class="breakdown-item mt-2">
+              <span class="breakdown-lbl">Available Emergency Funds (F)</span>
+              <span class="breakdown-val text-green" id="outAvailableFunds">RM 4,500.00</span>
+            </div>
+            <div class="breakdown-item gap-row">
+              <span class="breakdown-lbl">Unfunded Recovery Funding Gap (G)</span>
+              <span class="breakdown-val bold text-red" id="outFundingGap">RM 2,000.00</span>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <button class="btn btn-secondary w-100" onclick="sendToPlanner()">
+              Transfer Gap to Financial Recovery Planner &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domino Effect Cascading Model -->
+      <div class="card mt-4">
+        <div class="card-title">Module 4 — Cascading Domino Effect Chain</div>
+        <p class="text-muted small">Demonstrating why disaster recovery cannot be evaluated solely through physical asset loss.</p>
+
+        <div class="domino-chain mt-3" id="dominoChain">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="insight-box mt-3" id="dominoInsight">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: RESET RECOVERY PLANNER (MODULE 5)                              -->
+    <!-- ===================================================================== -->
+    <div class="tab-panel" id="recovery-module">
+      <div class="section-header">
+        <div>
+          <h2>Module 5 — RESET Financial Recovery Planner</h2>
+          <p class="section-desc">Personalized timeline projection, stress-testing, and official Malaysian recovery roadmap.</p>
+        </div>
+        <span class="tag">PRESCRIPTIVE RECOVERY ANALYTICS</span>
+      </div>
+
+      <div class="grid-2-col">
+        <!-- Planner Parameters -->
+        <div class="card">
+          <div class="card-title">Recovery Plan Parameters</div>
+          <p class="text-muted small mb-3">Model monthly disposable repayment capacity against unfunded disaster debts.</p>
+
+          <div class="form-group">
+            <label for="planUnfunded">Unfunded Recovery Costs (RM):</label>
+            <input type="number" id="planUnfunded" value="5000" step="250" class="input-full" onchange="runRecoveryPlan()">
+          </div>
+
+          <div class="form-group">
+            <label for="planAssistance">Expected Additional Assistance / Family Aid (RM):</label>
+            <input type="number" id="planAssistance" value="1000" step="250" class="input-full" onchange="runRecoveryPlan()">
+          </div>
+
+          <div class="form-group">
+            <label for="planMonthly">Monthly Amount Available for Recovery (RM):</label>
+            <input type="number" id="planMonthly" value="500" step="50" class="input-full" onchange="runRecoveryPlan()">
+            <span class="text-muted small">Based on household disposable income (Gross income minus non-negotiable living expenses).</span>
+          </div>
+
+          <button class="btn btn-primary w-100 mt-2" onclick="runRecoveryPlan()">Recalculate Recovery Timeline</button>
+
+          <!-- Alternative Stress Scenarios -->
+          <div class="mt-4" id="stressScenariosBox">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Timeline Projection -->
+        <div class="card">
+          <div class="card-title">Estimated Financial Recovery Period</div>
+          
+          <div class="recovery-hero-stat mt-3">
+            <span class="stat-big text-blue" id="recoveryPeriodStat">8 Months</span>
+            <span class="stat-sub" id="remainingRequirementStat">Remaining Requirement: RM 4,000.00</span>
+          </div>
+
+          <div class="progress-container mt-4">
+            <div class="d-flex justify-between small text-muted mb-1">
+              <span>Financial Recovery Progress</span>
+              <span id="progressPctLabel">100% Target</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="recoveryProgressBar" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <div class="milestones-list mt-4" id="milestonesList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Actionable Recovery Checklist -->
+      <div class="card mt-4">
+        <div class="card-title">Official Malaysian Disaster Recovery Checklist</div>
+        <p class="text-muted small">Standard operating procedures aligned with NADMA, PDRM, BNM, and AKPK protocols.</p>
+
+        <div class="checklist-phases mt-3" id="recoveryPhases">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: COMMUNITY RECOVERY LAB (MODULE 6)                              -->
+    <!-- ===================================================================== -->
+    <div class="tab-panel" id="community-module">
+      <div class="section-header">
+        <div>
+          <h2>Module 6 — Community Recovery Lab</h2>
+          <p class="section-desc">Institutional decision support for NGOs, NADMA, and State Governments to optimize disaster relief allocation.</p>
+        </div>
+        <span class="tag tag-accent">INSTITUTIONAL DECISION SUPPORT</span>
+      </div>
+
+      <div class="grid-2-col">
+        <!-- Community Simulation Parameters -->
+        <div class="card">
+          <div class="card-title">Community Disaster Profile</div>
+          
+          <div class="form-group">
+            <label for="commHouseholds">Number of Affected Households:</label>
+            <input type="number" id="commHouseholds" value="500" step="50" class="input-full" onchange="runCommunitySimulation()">
+          </div>
+
+          <div class="form-group">
+            <label for="commBudget">Available Disaster Relief Budget (RM):</label>
+            <input type="number" id="commBudget" value="1000000" step="50000" class="input-full" onchange="runCommunitySimulation()">
+          </div>
+
+          <div class="form-group">
+            <label for="commAvgDamage">Average Direct Property Damage (RM/hh):</label>
+            <input type="number" id="commAvgDamage" value="5000" step="500" class="input-full" onchange="runCommunitySimulation()">
+          </div>
+
+          <div class="form-group">
+            <label for="commDays">Average Disruption Period (Days):</label>
+            <input type="number" id="commDays" value="10" step="1" class="input-full" onchange="runCommunitySimulation()">
+          </div>
+
+          <div class="bold small mt-3 mb-1">Community Income Distribution:</div>
+          <div class="d-flex gap-2">
+            <div>
+              <label class="small text-muted" for="commPctB40">% B40:</label>
+              <input type="number" id="commPctB40" value="60" min="0" max="100" class="input-sm" onchange="runCommunitySimulation()">
+            </div>
+            <div>
+              <label class="small text-muted" for="commPctM40">% M40:</label>
+              <input type="number" id="commPctM40" value="30" min="0" max="100" class="input-sm" onchange="runCommunitySimulation()">
+            </div>
+            <div>
+              <label class="small text-muted" for="commPctT20">% T20:</label>
+              <input type="number" id="commPctT20" value="10" min="0" max="100" class="input-sm" onchange="runCommunitySimulation()">
+            </div>
+          </div>
+
+          <button class="btn btn-primary w-100 mt-4" onclick="runCommunitySimulation()">Simulate Allocation Strategies</button>
+        </div>
+
+        <!-- Community Demand Summary -->
+        <div class="card">
+          <div class="card-title">Macro Assistance Demand vs. Available Budget</div>
+          
+          <div class="kpi-grid-2 mt-3" id="commKpiGrid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="policy-box mt-4" id="policyBox">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategy Comparison Table -->
+      <div class="card mt-4">
+        <div class="card-title">Allocation Strategy Comparison</div>
+        <p class="text-muted small">Comparing 4 disaster relief models on equity, coverage, and administrative feasibility.</p>
+
+        <div class="table-responsive mt-3">
+          <table class="data-table" id="strategyTable">
+            <thead>
+              <tr>
+                <th>Strategy Name</th>
+                <th>Concept</th>
+                <th>B40 Grant</th>
+                <th>M40 Grant</th>
+                <th>T20 Grant</th>
+                <th>B40 Loss Coverage</th>
+                <th>Equity Score</th>
+                <th>Admin Complexity</th>
+              </tr>
+            </thead>
+            <tbody id="strategyBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: RESTful API DOCUMENTATION & PLAYGROUND                         -->
+    <!-- ===================================================================== -->
+    <div class="tab-panel" id="api-module">
+      <div class="section-header">
+        <div>
+          <h2>RESET MY — RESTful API Documentation</h2>
+          <p class="section-desc">RESTful endpoints built with Flask, CORS enabled, ready for frontend integration & Power BI data exports.</p>
+        </div>
+        <span class="tag">OPEN ARCHITECTURE</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Endpoint Directory</div>
+        <div class="api-endpoint-list mt-3">
+
+          <div class="api-endpoint">
+            <span class="http-badge post">POST</span>
+            <code>/api/simulator/calculate</code>
+            <p class="text-muted small">Calculates life disruption cost, funding gap, RRS score, and domino cascade.</p>
+          </div>
+
+          <div class="api-endpoint">
+            <span class="http-badge get">GET</span>
+            <code>/api/simulator/profiles</code>
+            <p class="text-muted small">Returns preset archetypes (working parent, gig worker, SME, student).</p>
+          </div>
+
+          <div class="api-endpoint">
+            <span class="http-badge post">POST</span>
+            <code>/api/readiness/score</code>
+            <p class="text-muted small">Stand-alone Recovery Readiness Score evaluator and financial tier categorization.</p>
+          </div>
+
+          <div class="api-endpoint">
+            <span class="http-badge post">POST</span>
+            <code>/api/recovery/plan</code>
+            <p class="text-muted small">Generates multi-month recovery trajectory, milestone progress, and stress-tests.</p>
+          </div>
+
+          <div class="api-endpoint">
+            <span class="http-badge post">POST</span>
+            <code>/api/community/allocate</code>
+            <p class="text-muted small">Simulates institutional relief fund distribution across 4 allocation strategies.</p>
+          </div>
+
+          <div class="api-endpoint">
+            <span class="http-badge get">GET</span>
+            <code>/api/weather/warnings</code>
+            <p class="text-muted small">Returns active METMalaysia monsoon continuous rain alerts.</p>
+          </div>
+
+          <div class="api-endpoint">
+            <span class="http-badge get">GET</span>
+            <code>/api/weather/forecast?state=Kelantan</code>
+            <p class="text-muted small">Fetches 7-day weather forecast and actionable preparedness guidelines.</p>
+          </div>
+
+          <div class="api-endpoint">
+            <span class="http-badge get">GET</span>
+            <code>/api/analytics/overview</code>
+            <p class="text-muted small">Returns historical DOSM flood damage statistics, KPIs, and category breakdowns.</p>
+          </div>
+
+          <div class="api-endpoint">
+            <span class="http-badge get">GET</span>
+            <code>/api/analytics/disaster-affordability?loss_rm=5000</code>
+            <p class="text-muted small">Computes disaster burden across all 10 DOSM household income deciles.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container d-flex justify-between align-center flex-wrap">
+      <div>
+        <strong>RESET MY</strong> &mdash; Malaysia's Disaster Disruption & Recovery Intelligence System.
+        <div class="small text-muted mt-1">
+          Developed for Malaysia Data Innovation Talent Datathon 2026 (MDIT 2026) &bull; Theme: Challenge The Data, Shape The Future &bull; SDGs: 4, 8, 9, 16.
+        </div>
+      </div>
+      <div class="small text-muted">
+        Data-Driven Disaster Disruption & Recovery Platform
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
