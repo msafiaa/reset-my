@@ -1,0 +1,6 @@
+case,total_loss,emergency_funds,confirmed_aid,monthly_contribution,expected_available_funds_rm,expected_readiness_score_pct,expected_funding_gap_rm,expected_monthly_contribution_rm,expected_recovery_months,expected_recovery_status,backend_status
+moderate,6000,2000,1000,500,3000,50.0,3000,500,6.0,Funding gap remains,NOT TESTED
+severe,18900,2000,1000,500,3000,15.873015873015872,15900,500,32.0,Funding gap remains,NOT TESTED
+overfunded,1000,2000,0,0,2000,100.0,0,0,0.0,Fully funded,NOT TESTED
+zero_loss,0,0,0,0,0,,0,0,0.0,Fully funded,NOT TESTED
+no_contribution,6000,0,0,0,0,0.0,6000,0,,No recovery contribution,NOT TESTED

@@ -1,0 +1,4 @@
+scenario,scenario_order,total_impact_rm,emergency_funds_rm,confirmed_aid_rm,available_funds_rm,readiness_score_pct,funding_gap_rm,monthly_contribution_rm,recovery_months,recovery_status
+Mild,1,1540,2000,1000,3000,100.0,0,500,0,Fully funded
+Moderate,2,6000,2000,1000,3000,50.0,3000,500,6,Funding gap remains
+Severe,3,18900,2000,1000,3000,15.873015873015872,15900,500,32,Funding gap remains

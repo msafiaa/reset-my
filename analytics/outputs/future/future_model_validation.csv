@@ -1,0 +1,12 @@
+Validation Check,Status
+Impact reconciliation,PASS
+Nonnegative burden,PASS
+Coverage bounds,PASS
+Nonnegative gap,PASS
+Fully funded closure zero,PASS
+No contribution undefined,PASS
+Allocation capped,PASS
+Allocation nonnegative,PASS
+Budget cap,PASS
+Allocation reconciliation,PASS
+Grid count,PASS

@@ -1,0 +1,4 @@
+scenario,scenario_order,daily_income_loss_rm,daily_extra_expense_rm,physical_damage_rm,disruption_days,income_loss_rm,additional_expenses_rm,total_impact_rm,nonphysical_share_pct
+Mild,1,150,30,1000,3,450,90,1540,35.064935064935064
+Moderate,2,150,50,4000,10,1500,500,6000,33.333333333333336
+Severe,3,150,80,12000,30,4500,2400,18900,36.507936507936506

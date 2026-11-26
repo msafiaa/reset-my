@@ -1,0 +1,16 @@
+household_id,funding_gap_rm,strategy,budget_rm,assistance_allocated_rm,remaining_gap_rm,fully_funded
+H001,1000,Equal Allocation,10000,1000.0,0.0,True
+H002,2000,Equal Allocation,10000,2000.0,0.0,True
+H003,3000,Equal Allocation,10000,2333.3333333333335,666.6666666666665,False
+H004,5000,Equal Allocation,10000,2333.3333333333335,2666.6666666666665,False
+H005,7000,Equal Allocation,10000,2333.3333333333335,4666.666666666666,False
+H001,1000,Proportional Allocation,10000,555.5555555555555,444.44444444444446,False
+H002,2000,Proportional Allocation,10000,1111.111111111111,888.8888888888889,False
+H003,3000,Proportional Allocation,10000,1666.6666666666665,1333.3333333333335,False
+H004,5000,Proportional Allocation,10000,2777.777777777778,2222.222222222222,False
+H005,7000,Proportional Allocation,10000,3888.888888888889,3111.111111111111,False
+H001,1000,Smallest-Gap-First,10000,1000.0,0.0,True
+H002,2000,Smallest-Gap-First,10000,2000.0,0.0,True
+H003,3000,Smallest-Gap-First,10000,3000.0,0.0,True
+H004,5000,Smallest-Gap-First,10000,4000.0,1000.0,False
+H005,7000,Smallest-Gap-First,10000,0.0,7000.0,False

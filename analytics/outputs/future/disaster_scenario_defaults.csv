@@ -1,0 +1,4 @@
+scenario,scenario_order,physical_damage_rm,disruption_days,daily_extra_expense_rm
+Mild,1,1000,3,30
+Moderate,2,4000,10,50
+Severe,3,12000,30,80
