@@ -1,0 +1,8 @@
+Dataset,Rows,Columns,Missing Values,Duplicate Rows,Start Year,End Year
+flood,108,13,0,0,2021,2025
+income,26,6,0,0,2022,2024
+income_percentile,200,7,0,0,2022,2024
+expenditure,260,6,0,0,2022,2024
+employment,45,5,0,0,2021,2025
+population,15,3,0,0,2021,2025
+expenditure_totals,22,6,0,0,2022,2024

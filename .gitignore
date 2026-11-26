@@ -36,3 +36,6 @@ Thumbs.db
 data/private/
 data/downloads/
 data/raw/flood/flood_impact_2023.pdf
+
+# Dataset archive
+data.zip
