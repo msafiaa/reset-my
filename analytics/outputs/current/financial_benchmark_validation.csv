@@ -1,0 +1,8 @@
+Validation Check,Status
+Expected benchmark records,PASS
+Unique analytical keys,PASS
+No missing benchmark values,PASS
+Positive income benchmarks,PASS
+Non-negative consumption expenditure,PASS
+Core spending within total expenditure,PASS
+Financial ratio consistency,PASS
