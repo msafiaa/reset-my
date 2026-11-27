@@ -18,7 +18,10 @@ function switchTab(tabId) {
     targetBtn.classList.add('active');
   }
 
-  window.scrollTo({ top: 300, behavior: 'smooth' });
+  const top = tabId === 'analytics-module' && targetPanel
+    ? window.scrollY + targetPanel.getBoundingClientRect().top - document.querySelector('.header').offsetHeight - 16
+    : 300;
+  window.scrollTo({ top, behavior: 'smooth' });
 }
 
 document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -26,6 +29,62 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
     switchTab(btn.dataset.tab);
   });
 });
+
+const powerbiViewer = document.getElementById('powerbi-viewer');
+if (powerbiViewer) {
+  const frame = document.getElementById('powerbi-frame');
+  const loading = document.getElementById('powerbi-loading');
+  const fullscreenButton = document.getElementById('powerbi-fullscreen');
+  const fullscreenStatus = document.getElementById('powerbi-fullscreen-status');
+  const phases = document.querySelectorAll('.powerbi-phase');
+  let selectedPhase = document.querySelector('.powerbi-phase[aria-current="true"]');
+
+  function resizePowerBI() {
+    const availableWidth = powerbiViewer.clientWidth;
+    if (!availableWidth) return;
+
+    // Keep Actual Size pages at their native width inside the iframe.
+    // Leave room for viewer gutters and the Publish to Web bottom bar.
+    const reportWidth = Math.max(1280 + 32, availableWidth);
+    const reportHeight = Number(selectedPhase.dataset.canvasHeight) + 56 + 16;
+    const widthScale = availableWidth / reportWidth;
+    const scale = document.fullscreenElement === powerbiViewer
+      ? Math.min(widthScale, powerbiViewer.clientHeight / reportHeight)
+      : widthScale;
+
+    powerbiViewer.style.setProperty('--report-width', reportWidth + 'px');
+    powerbiViewer.style.setProperty('--report-height', reportHeight + 'px');
+    powerbiViewer.style.setProperty('--report-scale', scale);
+    powerbiViewer.dataset.scaled = '';
+  }
+
+  phases.forEach(phase => {
+    phase.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      selectedPhase.removeAttribute('aria-current');
+      selectedPhase = phase;
+      selectedPhase.setAttribute('aria-current', 'true');
+      frame.title = 'RESET MY Power BI report ? ' + phase.dataset.phase;
+      loading.hidden = false;
+      resizePowerBI();
+    });
+  });
+
+  new ResizeObserver(resizePowerBI).observe(powerbiViewer);
+  document.addEventListener('fullscreenchange', resizePowerBI);
+
+  if (document.fullscreenEnabled && powerbiViewer.requestFullscreen) {
+    fullscreenButton.hidden = false;
+    fullscreenButton.addEventListener('click', async () => {
+      fullscreenStatus.textContent = '';
+      try {
+        await powerbiViewer.requestFullscreen();
+      } catch {
+        fullscreenStatus.textContent = 'Fullscreen is unavailable. Open the full report for a larger view.';
+      }
+    });
+  }
+}
 
 // -----------------------------------------------------------------------------
 // PROFILE DEFINITIONS & PRESETS

@@ -328,6 +328,105 @@ body {
   }
 }
 
+/* Power BI report */
+.main-content:has(#analytics-module.active) {
+  width: 100%;
+}
+
+.powerbi-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.powerbi-phase {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.powerbi-phase:hover,
+.powerbi-phase:focus-visible,
+.powerbi-phase[aria-current="true"] {
+  border-color: var(--primary);
+}
+
+.powerbi-phase[aria-current="true"] {
+  background: #123047;
+  box-shadow: inset 0 3px var(--primary);
+}
+
+.powerbi-phase-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.powerbi-open {
+  text-decoration: none;
+}
+
+.powerbi-viewer {
+  position: relative;
+  background: var(--bg-dark);
+}
+
+.powerbi-viewer iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1280 / 1200;
+  border: 0;
+}
+
+.powerbi-viewer[data-scaled] {
+  height: calc(var(--report-height) * var(--report-scale));
+  /* Contain the untransformed iframe box. Its scaled bounds fit the viewer. */
+  overflow: clip;
+}
+
+.powerbi-viewer[data-scaled] iframe {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--report-width);
+  height: var(--report-height);
+  transform: translateX(-50%) scale(var(--report-scale));
+  transform-origin: top center;
+}
+
+.powerbi-viewer:fullscreen {
+  width: 100%;
+  height: 100%;
+}
+
+.powerbi-viewer:fullscreen iframe {
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--report-scale));
+  transform-origin: center;
+}
+
+.powerbi-loading {
+  position: absolute;
+  z-index: 1;
+  inset: 50% 0 auto;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .powerbi-phases {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Cards */
 .card {
   background-color: var(--bg-card);

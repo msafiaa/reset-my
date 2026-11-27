@@ -29,6 +29,7 @@
 
       <nav class="nav-links">
         <button class="nav-btn active" data-tab="hero-overview">Overview</button>
+        <button class="nav-btn" data-tab="analytics-module">Analytics</button>
         <button class="nav-btn" data-tab="weather-module">Weather</button>
         <button class="nav-btn" data-tab="simulator-module">Simulator</button>
         <button class="nav-btn" data-tab="recovery-module">Recovery</button>
@@ -156,6 +157,54 @@
         </div>
       </div>
     </div>
+
+    <section class="tab-panel" id="analytics-module" aria-labelledby="analytics-title">
+      <div class="section-header">
+        <div>
+          <h2 id="analytics-title">Disaster Intelligence Analytics</h2>
+          <p class="section-desc">Explore historical disaster impacts, socioeconomic vulnerability and future recovery scenarios.</p>
+        </div>
+      </div>
+
+      {% set configured_powerbi_url = config.POWERBI_EMBED_URL | trim %}
+      {% set powerbi_url = configured_powerbi_url if configured_powerbi_url.startswith('https://app.powerbi.com/view?r=') else 'https://app.powerbi.com/view?r=eyJrIjoiNDFhNGRmNDItNjA2OS00YmFkLTgxMDUtMGIxZWIxNWVkNmY1IiwidCI6ImNkY2JiMGUyLTlmZWEtNGY1NC04NjcwLTY3MjcwNzc5N2FkYSIsImMiOjEwfQ%3D%3D' %}
+      {# Page names and canvas heights come from the PBIX report definition. #}
+      {% set phases = [
+        ('01', 'Before', 'Historical Disaster Intelligence', 'Understand the past.', 'c996e96ff9a3ba98955a', 1200, 'M3 12a9 9 0 1 1 2.6 6.4M3 7v5h5m4-5v5l3 2'),
+        ('02', 'Current', 'Socioeconomic & Financial Vulnerability', "Understand today's challenges.", '28b2ff44ae43a7d2bd34', 1600, 'M4 4v16h16M8 16v-4m4 4V8m4 8V5'),
+        ('03', 'Future', 'Disaster Recovery Intelligence', 'Prepare for tomorrow.', '1e6b3b9d428856ea0743', 1700, 'M4 17l6-6 4 4 6-9m-6 0h6v6')
+      ] %}
+      <nav class="powerbi-phases mb-3" aria-label="Disaster intelligence phases">
+        {% for number, phase, heading, description, page_name, canvas_height, icon in phases %}
+          <a class="powerbi-phase" href="{{ powerbi_url }}&amp;pageName={{ page_name }}"
+            target="powerbi-report" data-canvas-height="{{ canvas_height }}" data-phase="{{ phase }}"
+            {% if loop.first %}aria-current="true"{% endif %}>
+            <span class="powerbi-phase-label">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ icon }}"/></svg>
+              {{ number }} &mdash; {{ phase | upper }}
+            </span>
+            <strong>{{ heading }}</strong>
+            <span class="small text-muted">{{ description }}</span>
+          </a>
+        {% endfor %}
+      </nav>
+      <div class="d-flex justify-between align-center flex-wrap gap-2 mb-3">
+        <p class="text-muted small" id="powerbi-help">Choose a phase above to size the viewer for that page. Use fullscreen for a larger view.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-sm btn-outline" type="button" id="powerbi-fullscreen" hidden>Fullscreen</button>
+          <a class="btn btn-sm btn-secondary powerbi-open" href="{{ powerbi_url }}" target="_blank" rel="noopener noreferrer">Open Full Report</a>
+        </div>
+      </div>
+      <p id="powerbi-fullscreen-status" class="text-muted small" role="status"></p>
+      <div class="powerbi-viewer" id="powerbi-viewer">
+        <p id="powerbi-loading" class="powerbi-loading text-muted small" role="status">Loading Power BI report&hellip;</p>
+        <iframe id="powerbi-frame" name="powerbi-report" src="{{ powerbi_url }}&amp;pageName={{ phases[0][4] }}"
+          title="RESET MY Power BI report ? Before" aria-describedby="powerbi-help"
+          loading="lazy" allow="fullscreen" allowfullscreen
+          onload="document.getElementById('powerbi-loading').hidden = true"></iframe>
+      </div>
+    </section>
 
     <!-- ===================================================================== -->
     <!-- TAB 2: METMALAYSIA WEATHER INTELLIGENCE (MODULE 2)                    -->
