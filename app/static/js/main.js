@@ -437,31 +437,164 @@ function updateCommunityUI(data) {
 // MODULE 2: METMALAYSIA WEATHER FORECAST & WARNINGS
 // -----------------------------------------------------------------------------
 async function loadWeatherWarnings() {
+  const container = document.getElementById('weatherWarningsContainer');
   try {
     const res = await fetch('/api/weather/warnings');
     const json = await res.json();
-    if (json.status === 'success') {
-      const container = document.getElementById('weatherWarningsContainer');
-      container.innerHTML = '';
-      json.data.warnings.forEach(w => {
-        const div = document.createElement('div');
-        div.className = `weather-warning-card ${w.level.includes('Red') ? '' : (w.level.includes('Orange') ? 'orange' : 'yellow')}`;
-        div.innerHTML = `
-          <div class="d-flex justify-between align-center">
-            <strong>${w.type}</strong>
-            <span class="badge" style="background:${w.color_hex}; color:#fff;">${w.level}</span>
-          </div>
-          <div class="small mt-2"><strong>Areas Affected:</strong> ${w.affected_areas.join(', ')}</div>
-          <div class="small text-muted mt-1">${w.severity_description} &bull; Valid: ${w.valid_until}</div>
-          <button class="btn btn-sm btn-outline mt-2" onclick="applyWeatherToSimulator(${w.recommended_simulator_parameters.suggested_disruption_days}, ${w.recommended_simulator_parameters.suggested_physical_damage_rm})">
-            Apply Threat to Simulator (${w.recommended_simulator_parameters.suggested_disruption_days}d / RM ${w.recommended_simulator_parameters.suggested_physical_damage_rm}) &rarr;
-          </button>
-        `;
-        container.appendChild(div);
+    if (!res.ok || json.status !== 'success') throw new Error('Warning feed unavailable');
+    const { warnings, status } = json.data;
+    const live = status === 'live';
+    container.replaceChildren();
+    if (!live) weatherElement(container, 'p', 'weather-feed-note',
+      'The live METMalaysia feed is unavailable. Showing RESET MY practice scenarios.');
+    if (!warnings.length && live) weatherElement(container, 'p', 'weather-feed-note',
+      'No active warnings were returned by METMalaysia.');
+    warnings.forEach(warning => renderWeatherWarning(container, warning, live));
+  } catch (err) {
+    container.textContent = 'Unable to load METMalaysia warnings.';
+    console.error('Weather warning error:', err);
+  }
+}
+
+function weatherElement(parent, tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (value != null) element.textContent = value;
+  parent.appendChild(element);
+  return element;
+}
+
+function formatWarningTime(value) {
+  if (typeof value !== 'string') return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('en-MY', {
+      dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur'
+    }).format(date);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(value)) return '';
+  const iso = value.replace(' ', 'T');
+  const date = new Date(/(?:Z|[+-]\d{2}:?\d{2})$/i.test(iso) ? iso : iso + '+08:00');
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('en-MY', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur'
+  }).format(date) + ' MYT';
+}
+
+const weatherGuidance = {
+  marine: ['M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2', 'Rough seas can make boating and other marine activities hazardous.',
+    'Postpone small-craft trips and water sports in the listed waters. Check port or ferry advisories before travel.'],
+  rain: ['M6 15a4 4 0 1 1 1-7.9A6 6 0 0 1 18.5 8H19a3.5 3.5 0 0 1 0 7H6m2 3-1 3m6-3-1 3m6-3-1 3', 'Persistent rain can flood low-lying areas and disrupt travel.',
+    'Avoid flooded roads and follow local instructions if told to evacuate.'],
+  storm: ['M7 15H6a4 4 0 1 1 1-7.9A6 6 0 0 1 18.5 8H19a3.5 3.5 0 0 1 0 7h-2m-5-2-3 5h5l-3 4', 'Lightning, gusts and short bursts of heavy rain can make outdoor activity hazardous.',
+    'Move into a substantial building. Stay away from open areas, isolated trees and water.'],
+  wind: ['M2 8h12a2.5 2.5 0 1 0-2.5-2.5M2 12h17a2.5 2.5 0 1 0-2.5-2.5M2 16h12a2.5 2.5 0 1 1-2.5 2.5', 'Strong gusts can bring down branches and move loose objects.',
+    'Secure loose items if safe and stay clear of trees and damaged power lines.'],
+  other: ['M12 3 2 20h20L12 3zm0 6v4m0 3v.1', '', 'Monitor METMalaysia updates and follow instructions from local authorities.']
+};
+
+function renderWeatherWarning(container, warning, live) {
+  const [icon, impact, action] = weatherGuidance[live ? warning.kind : 'rain'] || weatherGuidance.other;
+  const card = weatherElement(container, 'article', 'weather-warning-card');
+  const tone = { 'Bahaya (Red Alert)': 'red', 'Buruk (Orange Alert)': 'orange',
+    'Waspada (Yellow Alert)': 'yellow', 'First Category': 'yellow',
+    'Second Category': 'orange', 'Third Category': 'red' };
+  card.dataset.severity = tone[warning.level] || 'neutral';
+  const header = weatherElement(card, 'header', 'weather-alert-header');
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNamespace, 'svg');
+  svg.setAttribute('class', 'weather-alert-icon');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(svgNamespace, 'path');
+  path.setAttribute('d', icon);
+  svg.appendChild(path);
+  header.appendChild(svg);
+  weatherElement(header, 'h3', '', warning.type || 'Weather warning');
+  weatherElement(header, 'span', 'weather-severity', warning.level || 'Severity not specified');
+
+  const dates = [
+    ['Issued', warning.issued_at], ['Bulletin valid from', warning.valid_from],
+    ['Bulletin valid until', warning.valid_until]
+  ].map(([label, value]) => [label, formatWarningTime(value)]).filter(([, value]) => value);
+  if (dates.length) {
+    const validity = weatherElement(card, 'dl', 'weather-alert-facts');
+    dates.forEach(([label, value]) => {
+      const fact = weatherElement(validity, 'div');
+      weatherElement(fact, 'dt', '', label);
+      weatherElement(fact, 'dd', '', value);
+    });
+  }
+
+  const sections = warning.sections?.length ? warning.sections : [{ areas: warning.affected_areas }];
+  sections.forEach(section => {
+    const details = weatherElement(card, 'section', 'weather-alert-section');
+    if (section.scope) weatherElement(details, 'p', 'weather-alert-label', section.scope);
+    if (section.title) weatherElement(details, 'h4', '', section.title);
+    if (section.period) weatherElement(details, 'p', 'weather-alert-period', section.period);
+    weatherElement(details, 'h5', 'weather-alert-label mt-2', 'Affected areas');
+    if (section.areas?.length) {
+      const tags = weatherElement(details, 'ul', 'weather-location-tags');
+      section.areas.forEach(area => weatherElement(tags, 'li', '', area));
+    } else {
+      weatherElement(details, 'p', 'text-muted', 'No areas available in the summary.');
+    }
+    if (section.metrics?.length) {
+      const metrics = weatherElement(details, 'dl', 'weather-alert-facts weather-alert-metrics');
+      section.metrics.forEach(metric => {
+        const tile = weatherElement(metrics, 'div');
+        weatherElement(tile, 'dt', '', metric.label);
+        weatherElement(tile, 'dd', '', metric.value);
       });
     }
-  } catch (err) {
-    console.error('Weather warning error:', err);
+    if (section.impact) weatherElement(details, 'p', 'weather-alert-period', section.impact);
+  });
+  if (live && !formatWarningTime(warning.valid_until) && !sections.some(section => section.period)) {
+    weatherElement(card, 'p', 'text-muted', 'Validity end unavailable.');
+  }
+
+  const guidance = weatherElement(card, 'section', 'weather-alert-guidance');
+  if (impact) {
+    weatherElement(guidance, 'h4', '', 'Potential impact');
+    weatherElement(guidance, 'p', '', impact);
+  }
+  weatherElement(guidance, 'h4', '', 'RESET MY recommended safety actions');
+  weatherElement(guidance, 'p', '', action);
+
+  const official = warning.official_warning;
+  if (live && (official?.en?.length || official?.bm?.length)) {
+    const disclosure = weatherElement(card, 'details', 'weather-official');
+    weatherElement(disclosure, 'summary', '', 'View full official warning');
+    [['en', 'English'], ['bm', 'Bahasa Melayu']].forEach(([language, label]) => {
+      if (!official[language]?.length) return;
+      weatherElement(disclosure, 'h4', '', label);
+      const original = weatherElement(disclosure, 'div', 'weather-official-text');
+      original.lang = language === 'bm' ? 'ms' : 'en';
+      official[language].forEach(part => weatherElement(original, 'p', '', part));
+    });
+  }
+  const source = weatherElement(card, 'p', 'weather-alert-source', live ? 'Source ' : 'Source RESET MY practice scenario');
+  if (live) weatherElement(source, 'a', '', 'METMalaysia · Malaysia Open Data').href =
+    'https://developer.data.gov.my/realtime-api/weather';
+
+  const { suggested_disruption_days: days, suggested_physical_damage_rm: damage } =
+    warning.recommended_simulator_parameters || {};
+  if (Number.isFinite(days) && Number.isFinite(damage)) {
+    const scenario = weatherElement(card, 'section', 'weather-scenario');
+    weatherElement(scenario, 'h4', '', 'Scenario simulation');
+    weatherElement(scenario, 'p', 'weather-alert-label', 'RESET MY scenario assumptions');
+    const values = weatherElement(scenario, 'dl', 'weather-alert-facts');
+    const duration = weatherElement(values, 'div');
+    weatherElement(duration, 'dt', '', 'Assumed disruption');
+    weatherElement(duration, 'dd', '', `${days} ${days === 1 ? 'day' : 'days'}`);
+    const loss = weatherElement(values, 'div');
+    weatherElement(loss, 'dt', '', 'Assumed physical damage loss');
+    weatherElement(loss, 'dd', '', new Intl.NumberFormat('en-MY', {
+      style: 'currency', currency: 'MYR', maximumFractionDigits: 2, minimumFractionDigits: 0
+    }).format(damage));
+    const button = weatherElement(scenario, 'button', 'btn btn-outline', 'Apply Threat to Simulator');
+    button.type = 'button';
+    button.addEventListener('click', () => applyWeatherToSimulator(days, damage));
   }
 }
 

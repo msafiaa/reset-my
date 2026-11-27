@@ -846,20 +846,75 @@ input[type="range"] {
 
 /* Weather Warning Cards */
 .weather-warning-card {
-  padding: 16px;
-  border-radius: 8px;
-  margin-bottom: 12px;
-  background-color: var(--bg-dark);
-  border-left: 4px solid var(--red);
+  --warning-tone: #7dd3fc;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-color);
+  border-inline-start: 4px solid var(--warning-tone);
+  border-radius: var(--radius);
+  background: var(--bg-dark);
+  overflow-wrap: anywhere;
 }
 
-.weather-warning-card.orange {
-  border-left-color: var(--amber);
+.weather-warning-card[data-severity="red"] { --warning-tone: #fca5a5; }
+.weather-warning-card[data-severity="orange"] { --warning-tone: #fdba74; }
+.weather-warning-card[data-severity="yellow"] { --warning-tone: #fde047; }
+
+.weather-alert-header, .weather-location-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
 }
 
-.weather-warning-card.yellow {
-  border-left-color: #eab308;
+.weather-alert-header h3 { flex: 1 1 15rem; line-height: 1.3; }
+.weather-alert-icon {
+  flex: 0 0 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
+
+.weather-severity, .weather-location-tags li {
+  border: 1px solid var(--border-color);
+  border-radius: .55rem;
+  padding: .25rem .65rem;
+  background: var(--bg-card);
+  font-size: .875rem;
+}
+
+.weather-severity { color: var(--warning-tone); border-color: currentColor; font-weight: 700; }
+.weather-location-tags { list-style: none; padding: 0; margin-top: .4rem; }
+.weather-alert-section, .weather-scenario, .weather-feed-note {
+  border: 1px solid var(--border-color);
+  border-radius: .65rem;
+  padding: .85rem 1rem;
+}
+.weather-feed-note { margin-bottom: 1rem; }
+.weather-alert-label, .weather-alert-source, .weather-alert-facts dt { color: var(--text-muted); font-size: .875rem; }
+.weather-alert-period { margin-top: .35rem; }
+.weather-alert-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .5rem;
+}
+.weather-alert-facts div { background: var(--bg-card); border-radius: .5rem; padding: .5rem .75rem; }
+.weather-alert-facts dd { font-weight: 700; }
+.weather-alert-metrics { margin-top: .75rem; }
+.weather-alert-metrics dd, .weather-scenario dd { color: var(--primary); font-size: 1.25rem; }
+.weather-alert-guidance h4 + p { margin-bottom: .5rem; }
+.weather-official summary { cursor: pointer; color: var(--primary); font-weight: 700; }
+.weather-official h4 { margin-top: .75rem; }
+.weather-official-text p { white-space: pre-wrap; margin-top: .5rem; }
+.weather-alert-source a { color: var(--primary); }
+.weather-scenario { background: #12243a; border-color: #2b526a; }
+.weather-scenario dl, .weather-scenario button { margin-top: .65rem; }
 
 /* API List */
 .api-endpoint-list {

@@ -10,6 +10,7 @@ import re
 import time
 from typing import Any, Dict, List, Optional
 import requests
+from .warning_details import extract_warning_sections
 
 logger = logging.getLogger(__name__)
 
@@ -150,6 +151,8 @@ class WeatherIntelligenceService:
             resp = requests.get(f"{self.API_BASE}/warning", timeout=3.5)
             if resp.status_code == 200:
                 raw_data = resp.json()
+                if not isinstance(raw_data, list):
+                    raise ValueError("Unexpected METMalaysia warning feed format")
                 normalized = self._normalize_live_warnings(raw_data)
                 result = {
                     "source": "METMalaysia Live API (api.data.gov.my)",
@@ -220,58 +223,90 @@ class WeatherIntelligenceService:
 
         normalized = []
         for idx, item in enumerate(raw_items):
-            issue = item.get("warning_issue", {})
-            title_en = issue.get("title_en") or item.get("heading_en") or "Weather Advisory"
-            heading_en = str(item.get("heading_en") or "")
-            text_en = str(item.get("text_en") or "")
-            valid_to = item.get("valid_to") or "Until Further Notice"
+            if not isinstance(item, dict):
+                continue
+            issue = item.get("warning_issue")
+            issue = issue if isinstance(issue, dict) else {}
+            official = {
+                language: [value for value in (
+                    issue.get(f"title_{language}"), item.get(f"heading_{language}"),
+                    item.get(f"text_{language}"), item.get(f"instruction_{language}"),
+                ) if isinstance(value, str) and value.strip()]
+                for language in ("en", "bm")
+            }
+            heading = next((value for value in (item.get("heading_en"), item.get("heading_bm"))
+                            if isinstance(value, str) and value.strip()), "")
+            title = heading or next((value for value in (issue.get("title_en"), issue.get("title_bm"))
+                                     if isinstance(value, str) and value.strip()), "Weather Warning")
+            body = next((value for value in (item.get("text_en"), item.get("text_bm"))
+                         if isinstance(value, str) and value.strip()), "")
+            labels = " ".join(
+                value for value in (title, issue.get("title_en"), issue.get("title_bm"),
+                                    item.get("heading_en"), item.get("heading_bm"))
+                if isinstance(value, str)
+            )
+            marine_title = bool(re.search(r"rough seas?|laut bergelora", labels, re.I))
+            marine = marine_title or bool(re.search(r"\bwaters? (?:of|off)\b|\bperairan\b", body, re.I))
+            rain = bool(re.search(r"continuous rain|hujan berterusan", labels, re.I))
+            storm = bool(re.search(r"thunderstorms?|ribut petir", labels, re.I))
+            wind = bool(re.search(r"strong winds?|angin kencang", labels, re.I))
+            kind = "marine" if marine else "rain" if rain else "storm" if storm else "wind" if wind else "other"
 
-            # Detect alert level
-            full_text = f"{title_en} {heading_en} {text_en}".upper()
-            if "BAHAYA" in full_text or "DANGER" in full_text or "RED" in full_text:
+            # Rain levels and marine categories are distinct METMalaysia scales.
+            if rain and re.search(r"\b(?:bahaya|danger|red alert)\b", labels, re.I):
                 level = "Bahaya (Red Alert)"
                 color = "#dc2626"
                 rec_days = 12
                 rec_damage = 6500.0
-            elif "BURUK" in full_text or "SEVERE" in full_text or "ORANGE" in full_text:
+            elif rain and re.search(r"\b(?:buruk|severe|orange alert)\b", labels, re.I):
                 level = "Buruk (Orange Alert)"
                 color = "#ea580c"
                 rec_days = 8
                 rec_damage = 4000.0
-            elif "WASPADA" in full_text or "ALERT" in full_text or "YELLOW" in full_text:
+            elif rain and re.search(r"\b(?:waspada|alert|yellow alert)\b", labels, re.I):
                 level = "Waspada (Yellow Alert)"
                 color = "#ca8a04"
                 rec_days = 4
                 rec_damage = 2000.0
             else:
-                level = "Advisory (Informational)"
+                level = None
                 color = "#3b82f6"
                 rec_days = 2
                 rec_damage = 800.0
+                if marine or wind:
+                    for category, malay in (("First", "Pertama"), ("Second", "Kedua"), ("Third", "Ketiga")):
+                        if re.search(rf"\b(?:{category}\s+category|category\s+{category}|kategori\s+{malay})\b", labels, re.I):
+                            level = f"{category} Category"
+                            break
 
-            # Extract location hints if available
-            affected = []
-            for st in MALAYSIAN_STATES:
-                if re.search(r"\b" + re.escape(st["name"]) + r"\b", text_en, re.IGNORECASE):
-                    affected.append(st["name"])
-            if not affected:
-                affected = ["Monitoring Region"]
+            provided_areas = item.get("affected_areas")
+            areas = [
+                area.strip() for area in provided_areas
+                if isinstance(area, str) and area.strip()
+            ] if isinstance(provided_areas, list) else []
+            sections = extract_warning_sections(body, marine=marine_title, areas=areas)
+            affected = list(dict.fromkeys(area for section in sections for area in section["areas"]))
 
             normalized.append({
                 "warning_id": f"MET-LIVE-{idx+1:03d}",
-                "type": title_en,
+                "type": title,
+                "kind": kind,
                 "level": level,
                 "color_hex": color,
                 "affected_areas": affected,
-                "valid_until": valid_to,
-                "severity_description": text_en or heading_en,
+                "issued_at": issue.get("issued"),
+                "valid_from": item.get("valid_from"),
+                "valid_until": item.get("valid_to"),
+                "severity_description": body or heading or "",
+                "official_warning": official,
+                "sections": sections,
                 "recommended_simulator_parameters": {
                     "suggested_disruption_days": rec_days,
                     "suggested_physical_damage_rm": rec_damage,
                 },
             })
 
-        return normalized if normalized else self.get_weather_warnings()["warnings"]
+        return normalized
 
     def get_forecast_for_state(self, state_name: str) -> Dict[str, Any]:
         """Fetch 7-day forecast for a specific state or territory."""
