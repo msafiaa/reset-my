@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: reset-my
+    runtime: python
+    region: singapore
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: pip install -r requirements.txt
+    startCommand: 'gunicorn --bind "0.0.0.0:$PORT" run:app'
+    healthCheckPath: /api/health
+    envVars:
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true

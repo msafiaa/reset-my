@@ -10,6 +10,7 @@ import re
 import time
 from typing import Any, Dict, List, Optional
 import requests
+from config import Config
 from .warning_details import extract_warning_sections
 
 logger = logging.getLogger(__name__)
@@ -127,7 +128,7 @@ FALLBACK_FORECASTS = {
 class WeatherIntelligenceService:
     """Provides official weather forecasts, alerts, and preparedness impact mapping."""
 
-    API_BASE = "https://api.data.gov.my/weather"
+    API_BASE = Config.WEATHER_API_URL.rstrip("/")
 
     def __init__(self, cache_ttl_seconds: int = 900):
         self.cache_ttl = cache_ttl_seconds
